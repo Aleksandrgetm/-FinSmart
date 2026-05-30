@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 const logoUrl = '/images/Logo.png'
-const heroImage = '/images/aktualitates-main.jpg'
+const heroImage = '/images/kontakti.jpg'
 const aboutImage = '/images/1-person.jpg'
 const expertOneImage = '/images/1-person.jpg'
 const expertTwoImage = '/images/2-person.jpg'
@@ -145,14 +145,11 @@ const posts = [
               :href="item.href"
               class="menu__link"
             >
-              {{ item.label }}
+              <span>{{ item.label }}</span>
             </a>
           </nav>
 
           <div class="topbar__actions">
-            <a href="#contacts" class="header-cta d-none d-lg-inline-flex">
-              UZZINI VAIRĀK
-            </a>
             <button
               class="mobile-toggle d-lg-none"
               type="button"
@@ -182,7 +179,6 @@ const posts = [
           <div class="hero__overlay" />
           <div class="hero__inner">
             <div class="hero__content">
-              <div class="eyebrow">Uzticama grāmatvedība uzņēmuma izaugsmei</div>
               <h1>Grāmatvedība ar gudru skatījumu un līdzsvaru skaitļos</h1>
               <p>
                 E&I FinSmart – tur, kur cipari sastopas ar cilvēcīgu un saprotamu pieeju
@@ -190,16 +186,6 @@ const posts = [
               <div class="hero__actions">
                 <a href="#about" class="btn btn--primary">UZZINI VAIRĀK</a>
                 <a href="#services" class="btn btn--secondary">Skatīt pakalpojumus</a>
-              </div>
-            </div>
-
-            <div class="hero__panel">
-              <div class="hero-stat">
-                <span>Profesionāla pieeja</span>
-                <strong>Precizitāte, termiņi un uzticēšanās</strong>
-              </div>
-              <div class="hero-note">
-                Sadarbība ar uzņēmumiem, kuriem nepieciešama kārtība, skaidrība un mierīga ikdienas finanšu vadība.
               </div>
             </div>
           </div>
@@ -380,12 +366,12 @@ const posts = [
 }
 
 .topbar__inner {
-  max-width: 1240px;
+  max-width: 1380px;
   margin: 0 auto;
   min-height: 104px;
   padding: 18px 24px;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 1fr);
   align-items: center;
   gap: 24px;
 }
@@ -396,6 +382,7 @@ const posts = [
   gap: 14px;
   text-decoration: none;
   color: #f7f7f3;
+  min-height: 72px;
 }
 
 .brand__logo {
@@ -408,13 +395,14 @@ const posts = [
 .brand__text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
 }
 
 .brand__text strong {
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
 }
 
 .brand__text span {
@@ -426,7 +414,9 @@ const posts = [
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  min-width: 0;
+  justify-self: center;
 }
 
 .menu__link,
@@ -435,45 +425,63 @@ const posts = [
   text-decoration: none;
   font-size: 0.94rem;
   font-weight: 600;
-  padding: 12px 14px;
-  border-radius: 999px;
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  padding: 12px 10px;
+  transition: color 180ms ease;
 }
 
-.menu__link:hover,
-.mobile-menu__link:hover {
+.menu__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.menu__link span {
+  display: inline-block;
+}
+
+.menu__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: calc(100% - 20px);
+  height: 2px;
+  background: #c7b89b;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.menu__link:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-1px);
+}
+
+.menu__link:hover::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 .topbar__actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  min-height: 72px;
+  min-width: 280px;
 }
 
-.header-cta,
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
-.header-cta {
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: rgba(214, 183, 136, 0.16);
-  border: 1px solid rgba(214, 183, 136, 0.26);
-  color: #f6e7d2;
-}
-
-.header-cta:hover,
 .btn:hover {
   transform: translateY(-1px);
 }
@@ -510,13 +518,13 @@ const posts = [
   background-position: center;
   background-size: cover;
   transform: scale(1.04);
-  filter: saturate(0.72) brightness(0.62);
+  filter: saturate(0.82) brightness(0.78);
 }
 
 .hero__overlay {
   background:
-    linear-gradient(90deg, rgba(6, 28, 22, 0.82) 0%, rgba(7, 33, 26, 0.62) 44%, rgba(7, 33, 26, 0.72) 100%),
-    linear-gradient(180deg, rgba(5, 23, 18, 0.22), rgba(5, 23, 18, 0.5));
+    linear-gradient(90deg, rgba(8, 38, 30, 0.58) 0%, rgba(8, 38, 30, 0.38) 44%, rgba(8, 38, 30, 0.5) 100%),
+    linear-gradient(180deg, rgba(7, 28, 22, 0.12), rgba(7, 28, 22, 0.32));
 }
 
 .hero__inner {
@@ -526,14 +534,15 @@ const posts = [
   min-height: 760px;
   margin: 0 auto;
   padding: 88px 24px 96px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 360px);
-  gap: 40px;
-  align-items: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .hero__content {
-  max-width: 720px;
+  max-width: 1220px;
+  margin: 0 auto;
 }
 
 .eyebrow {
@@ -558,28 +567,32 @@ const posts = [
 .news-card h3,
 .contacts-card h3,
 .contacts-card h4 {
-  font-family: "Playfair Display", serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 .hero h1 {
   margin: 0 0 20px;
-  font-size: clamp(3rem, 6vw, 5.2rem);
-  line-height: 0.98;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.85rem, 3.15vw, 2.95rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero p {
   max-width: 52ch;
-  margin: 0;
-  color: rgba(247, 247, 243, 0.82);
-  font-size: 1.05rem;
-  line-height: 1.8;
+  margin: 0 auto;
+  color: rgba(247, 247, 243, 0.95);
+  font-size: 1.1rem;
+  line-height: 1.7;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-top: 32px;
 }
@@ -592,9 +605,9 @@ const posts = [
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, #d6b788, #c8a56e);
-  color: #11271f;
-  box-shadow: 0 16px 32px rgba(198, 165, 110, 0.18);
+  background: linear-gradient(135deg, #2f7a61, #1f5d4a);
+  color: #f6fbf8;
+  box-shadow: 0 16px 32px rgba(18, 69, 55, 0.24);
 }
 
 .btn--secondary {
@@ -662,8 +675,10 @@ const posts = [
 
 .section__intro h2 {
   margin: 0 0 16px;
-  font-size: clamp(2.25rem, 4vw, 3.4rem);
-  line-height: 1.08;
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 .section__intro p,
@@ -743,8 +758,10 @@ const posts = [
 .price-card h3,
 .news-card h3 {
   margin: 0 0 12px;
-  font-size: 1.8rem;
-  line-height: 1.12;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .services-grid {
@@ -885,7 +902,9 @@ const posts = [
 .contacts-block h3,
 .contacts-block h4 {
   margin: 0 0 14px;
-  font-size: 1.6rem;
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .contacts-block a {
@@ -908,14 +927,9 @@ const posts = [
 }
 
 @media (max-width: 1040px) {
-  .hero__inner,
   .about-company,
   .contacts-card__content {
     grid-template-columns: 1fr;
-  }
-
-  .hero__panel {
-    max-width: 520px;
   }
 
   .services-grid,
@@ -926,6 +940,7 @@ const posts = [
 
 @media (max-width: 959px) {
   .topbar__inner {
+    grid-template-columns: auto 1fr;
     min-height: 92px;
   }
 
@@ -973,7 +988,6 @@ const posts = [
   }
 
   .btn,
-  .header-cta,
   .mobile-toggle {
     width: 100%;
   }
