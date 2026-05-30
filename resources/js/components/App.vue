@@ -32,9 +32,9 @@ const aboutPeople = [
     name: 'Ingūna Meļņikova',
     image: expertTwoImage,
     text:
-      'Praktiska un analītiska grāmatvede ar plašu pieredzi nodokļu administrēšanā, procesu vadībā un darbā ar dažādu profilu uzņēmumiem. Ingūna savā darbā apvieno kārtību, precizitāti un spēju ieviest skaidru sistēmu arī tajās situācijās, kur sākotnēji valda neskaidrība vai sadrumstalots process.',
+      'Praktiska, analītiska un sirsnīga grāmatvede ar gandrīz desmit gadu pieredzi finanšu uzskaitē, nodokļu administrēšanā un procesu vadībā. Darbs ar dažādu profilu un struktūru uzņēmumiem devis Ingūnai profesionāli plašu skatījumu un spēju pielāgot risinājumus katra klienta situācijai. Viņas darbā harmoniski apvienojas precizitāte, analītiska domāšana un skaidra komunikācija.',
     extra:
-      'Viņa palīdz uzņēmumiem ieraudzīt finanšu procesus kā pārvaldāmu un loģisku sistēmu, kur katram darbam ir sava vieta un termiņš. Klienti novērtē Ingūnas mierīgo pieeju, spēju strukturēt informāciju un profesionālu atbildību ikdienas sadarbībā.',
+      'Atvērtība un pieejamība ļauj Ingūnai ieraudzīt klienta vajadzības ne tikai datos, bet arī procesos, cilvēkos un ilgtermiņa mērķos. Viņa spēj sarežģītas situācijas sadalīt saprotamos, praktiski īstenojamos soļos, radot drošu pamatu uzņēmuma stabilai attīstībai un skaidrai finanšu pārvaldībai.',
   },
 ]
 
@@ -238,7 +238,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
             <div class="eyebrow eyebrow--accent">Pakalpojumi</div>
             <h2>Grāmatvedības pakalpojumi ar skaidru struktūru</h2>
             <p>
-              Sniedzam pilna cikla grāmatvedības pakalpojumus un profesionālas konsultācijas no ikmēneša dokumentu apstrādes līdz nodokļu deklarācijām un gada pārskatiem.
+              Sniedzam pilna cikla grāmatvedības pakalpojumus un profesionālas konsultācijas – no ikmēneša dokumentu apstrādes un uzskaites līdz nodokļu deklarācijām un gada pārskatiem.  Mūsu pieeja apvieno precizitāti, caurspīdīgumu un atbalstu, lai finanšu uzskaite būtu skaidrs un uzticams pamats lēmumu pieņemšanai.
             </p>
           </div>
 
@@ -246,15 +246,17 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
             <article
               v-for="service in services"
               :key="service.number"
-              class="card service-card"
+              class="service-card"
             >
               <div class="service-card__image">
                 <img :src="service.image" :alt="service.title">
-              </div>
-              <div class="service-card__body">
-                <div class="service-card__number">{{ service.number }}</div>
-                <h3>{{ service.title }}</h3>
-                <p>{{ service.text }}</p>
+                <div class="service-card__overlay" />
+                <div class="service-card__body">
+                  <div class="service-card__number">{{ service.number }}.</div>
+                  <div class="service-card__underline" />
+                  <h3>{{ service.title }}</h3>
+                  <p>{{ service.text }}</p>
+                </div>
               </div>
             </article>
           </div>
@@ -718,7 +720,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 .about-grid {
   display: grid;
-  gap: 40px;
+  gap: 18px;
 }
 
 .about-feature {
@@ -783,7 +785,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .specialists-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 34px;
+  gap: 16px;
 }
 
 .specialist-card {
@@ -859,11 +861,14 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
 }
 
 .service-card {
+  position: relative;
   overflow: hidden;
+  min-height: 480px;
+  border-radius: 38px;
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
@@ -877,12 +882,28 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .service-card__image {
-  height: 220px;
+  position: relative;
+  height: 100%;
+  min-height: 480px;
   overflow: hidden;
+  border-radius: 38px;
 }
 
 .service-card__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 260ms ease;
+}
+
+.service-card__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 39, 30, 0.38) 0%, rgba(10, 39, 30, 0.58) 55%, rgba(10, 39, 30, 0.72) 100%),
+    linear-gradient(90deg, rgba(10, 39, 30, 0.2), rgba(10, 39, 30, 0.2));
 }
 
 .service-card:hover .service-card__image img,
@@ -892,15 +913,51 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .service-card__body {
-  padding: 22px 22px 26px;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 30px 28px 34px;
 }
 
 .service-card__number {
   margin-bottom: 14px;
-  color: #d9b889;
-  font-size: 0.84rem;
+  color: #ffffff;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.04em;
+}
+
+.service-card__underline {
+  width: 48px;
+  height: 2px;
+  margin-bottom: 82px;
+  background: #22d15f;
+}
+
+.service-card h3,
+.service-card p {
+  position: relative;
+  z-index: 1;
+  color: #f8fbf9;
+}
+
+.service-card h3 {
+  max-width: 11ch;
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.service-card p {
+  max-width: 18ch;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
 }
 
 .pricing-grid {
