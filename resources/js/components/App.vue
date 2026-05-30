@@ -868,8 +868,20 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   position: relative;
   overflow: hidden;
   min-height: 480px;
-  border-radius: 38px;
+  border-radius: 26px;
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.service-card:nth-child(3n + 1) {
+  border-radius: 0 60px 0 60px;
+}
+
+.service-card:nth-child(3n + 2) {
+  border-radius: 48px;
+}
+
+.service-card:nth-child(3n) {
+  border-radius: 60px 0 60px 0;
 }
 
 .service-card:hover,
@@ -886,7 +898,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   height: 100%;
   min-height: 480px;
   overflow: hidden;
-  border-radius: 38px;
+  border-radius: inherit;
 }
 
 .service-card__image img {
