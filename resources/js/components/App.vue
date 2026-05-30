@@ -3,9 +3,8 @@ import { ref } from 'vue'
 
 const logoUrl = '/images/Logo.png'
 const heroImage = '/images/kontakti.jpg'
-const aboutImage = '/images/1-person.jpg'
-const expertOneImage = '/images/1-person.jpg'
-const expertTwoImage = '/images/2-person.jpg'
+const expertOneImage = '/images/2-person.jpg'
+const expertTwoImage = '/images/1-person.jpg'
 
 const menuOpen = ref(false)
 
@@ -20,18 +19,22 @@ const menu = [
 
 const aboutPeople = [
   {
-    role: 'Sertificēta grāmatvede',
+    badge: 'Par mums',
     name: 'Evija Valaine – Auziņa',
     image: expertOneImage,
     text:
-      'Sertificēta grāmatvede ar vairāk nekā desmit gadu pieredzi finanšu uzskaitē un nodokļu jautājumos. Darbā svarīga ir struktūra, precizitāte un vienkārša, cilvēcīga komunikācija.',
+      'Sertificēta grāmatvede ar vairāk nekā desmit gadu pieredzi finanšu uzskaitē un nodokļu jautājumos. Karjeras laikā Evija strādājusi dažādos uzņēmumos un industrijās, uzkrājot plašu profesionālo skatījumu un spēju ātri pielāgoties katra klienta situācijai. Viņas darba pamats ir struktūra, precizitāte un saprotama komunikācija, kas ļauj sarežģītos jautājumus izskaidrot vienkāršā un cilvēcīgā valodā.',
+    extra:
+      'Cilvēciska komunikācija, atvērtība un pieejamība ir īpašības, kas caurstrāvo Evijas darbu un palīdz ieraudzīt klienta situāciju plašāk – ne tikai ciparos, bet arī procesos, cilvēkos un attīstības mērķos. Evija tic, ka grāmatvedība ir stāsts par uzticēšanos un sakārtotiem procesiem, uz kuru pamata var droši attīstīt uzņēmējdarbību.',
   },
   {
-    role: 'Grāmatvedības speciāliste',
+    badge: 'Par mums',
     name: 'Ingūna Meļņikova',
     image: expertTwoImage,
     text:
-      'Praktiska un analītiska grāmatvede ar plašu pieredzi nodokļu administrēšanā, procesu vadībā un darbā ar dažādu profilu uzņēmumiem. Sarežģītas lietas tiek pārvērstas saprotamos un saprotami izskaidrotos soļos.',
+      'Praktiska un analītiska grāmatvede ar plašu pieredzi nodokļu administrēšanā, procesu vadībā un darbā ar dažādu profilu uzņēmumiem. Ingūna savā darbā apvieno kārtību, precizitāti un spēju ieviest skaidru sistēmu arī tajās situācijās, kur sākotnēji valda neskaidrība vai sadrumstalots process.',
+    extra:
+      'Viņa palīdz uzņēmumiem ieraudzīt finanšu procesus kā pārvaldāmu un loģisku sistēmu, kur katram darbam ir sava vieta un termiņš. Klienti novērtē Ingūnas mierīgo pieeju, spēju strukturēt informāciju un profesionālu atbildību ikdienas sadarbībā.',
   },
 ]
 
@@ -191,24 +194,22 @@ const posts = [
           </div>
         </section>
 
-        <section id="about" class="section section--offset">
-          <div class="section__intro">
-            <div class="eyebrow eyebrow--accent">Par mums</div>
-            <h2>Oficiāla, sakārtota un cilvēcīga pieeja grāmatvedībai</h2>
-          </div>
-
+        <section id="about" class="section section--offset section--about">
           <div class="about-grid">
-            <article class="about-company card card--deep">
-              <div class="about-company__copy">
+            <article class="about-feature">
+              <div class="about-feature__logo-wrap">
+                <img :src="logoUrl" alt="FinSmart logo" class="about-feature__logo">
+              </div>
+
+              <div class="about-feature__content">
+                <div class="eyebrow eyebrow--accent">Par mums</div>
                 <p class="lead">
                   E&I FinSmart ir grāmatvedības uzņēmums, kas tic, ka veiksmīga finanšu pārvaldība ir balanss starp precizitāti, profesionālām zināšanām un cilvēcīgu attieksmi.
                 </p>
                 <p>
-                  Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un justies droši ikvienā attīstības posmā. Mēs esam partneri, uz kuriem var paļauties – ilgtspējīgi, stabili un ar skaidru skatījumu uz nākotni.
+                   Mēs strādājam godīgi, skaidri un ar atbildību pret katru klientu – radot kārtību, drošību un mieru finanšu procesos.
+Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un justies droši ikvienā attīstības posmā. Mēs esam partneri, uz kuriem var paļauties – ilgtspējīgi, stabili un ar skaidru skatījumu uz nākotni.
                 </p>
-              </div>
-              <div class="about-company__media">
-                <img :src="aboutImage" alt="FinSmart komandas foto">
               </div>
             </article>
 
@@ -216,14 +217,17 @@ const posts = [
               <article
                 v-for="person in aboutPeople"
                 :key="person.name"
-                class="card specialist-card"
+                class="specialist-card"
               >
                 <div class="specialist-card__image">
                   <img :src="person.image" :alt="person.name">
                 </div>
-                <div class="eyebrow eyebrow--accent">{{ person.role }}</div>
-                <h3>{{ person.name }}</h3>
-                <p>{{ person.text }}</p>
+                <div class="specialist-card__content">
+                  <div class="eyebrow eyebrow--accent">{{ person.badge }}</div>
+                  <h3>{{ person.name }}</h3>
+                  <p>{{ person.text }}</p>
+                  <p>{{ person.extra }}</p>
+                </div>
               </article>
             </div>
           </div>
@@ -348,9 +352,7 @@ const posts = [
 <style scoped>
 .site-shell {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top, rgba(212, 183, 136, 0.08), transparent 24%),
-    linear-gradient(180deg, #0a2f26 0%, #0d3c2f 18%, #0b362b 100%);
+  background: #0f2d1e;
   color: #f7f7f3;
   font-family: "Montserrat", sans-serif;
 }
@@ -656,11 +658,18 @@ const posts = [
 }
 
 .section--offset {
-  margin-top: -56px;
+  margin-top: 0;
+  padding-top: 20px;
 }
 
 .section--last {
   padding-bottom: 92px;
+}
+
+.section--about {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .section__intro {
@@ -677,12 +686,12 @@ const posts = [
   margin: 0 0 16px;
   font-size: clamp(1.65rem, 2.5vw, 2.3rem);
   line-height: 1.12;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
 }
 
 .section__intro p,
-.about-company p,
+.about-copy p,
 .specialist-card p,
 .service-card p,
 .price-card li,
@@ -693,7 +702,7 @@ const posts = [
 }
 
 .lead {
-  font-size: 1.08rem;
+  font-size: 1.125rem;
 }
 
 .card {
@@ -709,18 +718,59 @@ const posts = [
 
 .about-grid {
   display: grid;
-  gap: 28px;
+  gap: 40px;
 }
 
-.about-company {
-  padding: 34px;
+.about-feature {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  gap: 28px;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 72px;
   align-items: center;
+  padding: 56px max(56px, calc((100vw - 1320px) / 2 + 32px));
+  width: 100vw;
+  border-radius: 64px;
+  overflow: hidden;
+  background: #123c34;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.12);
 }
 
-.about-company__media img,
+.about-feature__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-feature__logo {
+  display: block;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.about-feature__content {
+  max-width: 860px;
+}
+
+.about-feature__content h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.about-feature__content p {
+  color: rgba(236, 240, 235, 0.86);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
 .specialist-card__image img,
 .service-card__image img,
 .news-card__image img {
@@ -730,27 +780,41 @@ const posts = [
   object-fit: cover;
 }
 
-.about-company__media {
-  min-height: 320px;
-  border-radius: 24px;
-  overflow: hidden;
-}
-
 .specialists-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: 1fr;
+  gap: 34px;
 }
 
 .specialist-card {
-  padding: 24px;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  display: grid;
+  grid-template-columns: minmax(260px, 390px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 44px;
+  width: 100vw;
+  border-radius: 40px;
+  background: #123c34;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.12);
+  padding: 30px max(34px, calc((100vw - 1240px) / 2 + 24px));
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.specialist-card:first-child {
+  border-radius: 0 96px 96px 0;
+}
+
+.specialist-card:last-child {
+  border-radius: 96px 0 0 96px;
 }
 
 .specialist-card__image {
-  height: 290px;
-  border-radius: 22px;
+  height: 100%;
+  min-height: 520px;
+  border-radius: 28px;
   overflow: hidden;
-  margin-bottom: 22px;
 }
 
 .specialist-card h3,
@@ -762,6 +826,34 @@ const posts = [
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.specialist-card h3,
+.specialist-card p {
+  color: #f3f6f2;
+}
+
+.specialist-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 860px;
+}
+
+.specialist-card .eyebrow {
+  margin-bottom: 22px;
+}
+
+.specialist-card h3 {
+  margin-bottom: 18px;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  letter-spacing: 0.02em;
+}
+
+.specialist-card p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 .services-grid {
@@ -779,7 +871,7 @@ const posts = [
 .specialist-card:hover,
 .price-card:hover,
 .news-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.16);
   border-color: rgba(217, 184, 137, 0.24);
 }
@@ -927,9 +1019,35 @@ const posts = [
 }
 
 @media (max-width: 1040px) {
-  .about-company,
+  .about-feature,
   .contacts-card__content {
     grid-template-columns: 1fr;
+  }
+
+  .specialist-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .specialist-card:first-child {
+    border-radius: 0 56px 56px 0;
+  }
+
+  .specialist-card:last-child {
+    border-radius: 56px 0 0 56px;
+  }
+
+  .about-feature {
+    gap: 28px;
+    justify-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    border-radius: 40px;
+  }
+
+  .about-feature__content {
+    max-width: 100%;
   }
 
   .services-grid,
@@ -997,16 +1115,24 @@ const posts = [
   }
 
   .card,
-  .about-company,
   .contacts-card {
     border-radius: 24px;
   }
 
-  .about-company,
   .contacts-card,
   .specialist-card,
   .price-card {
     padding: 22px;
+  }
+
+  .specialist-card {
+    border-radius: 28px;
+  }
+
+  .specialist-card__image {
+    height: 280px;
+    min-height: 280px;
+    border-radius: 20px;
   }
 }
 </style>
