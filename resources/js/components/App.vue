@@ -291,6 +291,24 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
               <div class="price-card__price">{{ plan.price }}</div>
             </article>
           </div>
+
+          <div class="pricing-note">
+            <p>
+              Katra klienta situācija tiek izvērtēta individuāli, ņemot vērā uzņēmuma darbības īpatnības, darījumu
+              sarežģītību, nozares specifiku un papildu nepieciešamo atskaišu apjomu. Cena netiek noteikta tikai pēc
+              darījumu vai darbinieku skaita – to ietekmē arī grāmatvedības procesa sarežģītība, informācijas apjoms,
+              datu kvalitāte un vadības vai valsts institūciju pieprasītās atskaites. Tāpēc faktiskā maksa var
+              atšķirties no norādītā diapazona.
+            </p>
+
+            <p>
+              Lai sagatavotu Jūsu uzņēmumam individuālu un precīzu cenu piedāvājumu, lūdzam aizpildīt klienta anketu.
+              Pēc tās saņemšanas ar Jums sazināsimies, lai precizētu detaļas un piedāvātu piemērotāko risinājumu. Ja
+              rodas neskaidrības, droši sazinieties ar mums – anketu varam aizpildīt arī kopīgi sarunas laikā.
+            </p>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSccgZXgt-UK2phQe2qu8voMMwL4K5ndYwo13wDdVNXXzf0mCw/viewform?pli=1" class="btn btn--primary pricing-note__cta">Aizpildīt anketu</a>
+          </div>
         </section>
 
         <section id="news" class="section">
@@ -358,11 +376,21 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 </template>
 
 <style scoped>
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
 .site-shell {
   min-height: 100vh;
   background: #103225;
   color: #f7f7f3;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.site-shell,
+.site-shell button,
+.site-shell input,
+.site-shell textarea,
+.site-shell select {
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 .topbar {
@@ -412,7 +440,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .brand__text strong {
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.03em;
 }
 
 .brand__text span {
@@ -435,7 +463,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   text-decoration: none;
   font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   padding: 12px 10px;
   transition: color 180ms ease;
@@ -487,8 +515,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
@@ -570,22 +598,29 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .hero h1,
-.section__intro h2,
+.section__intro h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 .specialist-card h3,
 .service-card h3,
 .price-card h3,
 .news-card h3,
 .contacts-card h3,
 .contacts-card h4 {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .hero h1 {
   margin: 0 0 20px;
   font-size: clamp(1.85rem, 3.15vw, 2.95rem);
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.015em;
   max-width: 24ch;
   margin-left: auto;
   margin-right: auto;
@@ -693,9 +728,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .section__intro h2 {
   margin: 0 0 16px;
   font-size: clamp(1.65rem, 2.5vw, 2.3rem);
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  line-height: 1.1;
 }
 
 .section__intro p,
@@ -706,7 +739,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .news-card p,
 .contacts-block p {
   color: rgba(238, 241, 236, 0.82);
-  line-height: 1.8;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .lead {
@@ -768,15 +802,16 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .about-feature__content h2 {
   margin: 0 0 18px;
   font-size: clamp(1.9rem, 2.8vw, 2.7rem);
-  line-height: 1.16;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .about-feature__content p {
   color: rgba(236, 240, 235, 0.86);
   font-size: 18px;
-  line-height: 1.8;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .specialist-card__image img,
@@ -832,8 +867,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   margin: 0 0 12px;
   font-size: 1.22rem;
   line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .specialist-card h3,
@@ -855,13 +890,14 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .specialist-card h3 {
   margin-bottom: 18px;
   font-size: clamp(1.75rem, 2.8vw, 2.4rem);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.03em;
 }
 
 .specialist-card p {
   margin: 0 0 14px;
   font-size: 1rem;
-  line-height: 1.75;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .services-grid {
@@ -941,7 +977,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   gap: 18px;
   padding: 30px 28px 34px;
   text-align: left;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 .service-card__number {
@@ -970,18 +1006,18 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .service-card h3 {
   width: min(62%, 14ch);
   margin: 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 1.65rem;
   line-height: 1.2;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .service-card p {
   max-width: 24ch;
   margin: 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.7;
@@ -1281,6 +1317,36 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   border-color: rgba(212, 175, 55, 0.45);
 }
 
+.pricing-note {
+  max-width: 1000px;
+  margin: 64px auto 120px;
+  text-align: center;
+}
+
+.pricing-note p {
+  margin: 0;
+  color: rgba(247, 247, 243, 0.92);
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.pricing-note p + p {
+  margin-top: 48px;
+}
+
+.pricing-note__cta {
+  margin-top: 48px;
+  padding: 16px 40px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 16px 32px rgba(18, 69, 55, 0.24);
+}
+
+.pricing-note__cta:hover {
+  box-shadow: 0 22px 40px rgba(18, 69, 55, 0.3);
+}
+
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1429,6 +1495,15 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
     margin-top: 48px;
     margin-bottom: 64px;
   }
+
+  .pricing-note {
+    margin-top: 84px;
+    margin-bottom: 104px;
+  }
+
+  .pricing-note p {
+    font-size: 1.05rem;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1494,6 +1569,19 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
     margin-top: 40px;
     margin-bottom: 56px;
     border-radius: 32px;
+  }
+
+  .pricing-note {
+    margin-top: 72px;
+    margin-bottom: 96px;
+  }
+
+  .pricing-note p {
+    font-size: 0.98rem;
+  }
+
+  .pricing-note__cta {
+    width: min(100%, 320px);
   }
 }
 </style>
