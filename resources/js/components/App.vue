@@ -127,6 +127,37 @@ const posts = [
     text: 'Pazīmes, kas rāda, ka uzņēmums ir izaudzis no improvizācijas un vajadzīga strukturētāka pieeja.',
   },
 ]
+const newsSlides = [
+  {
+    image: '/images/aktualitates-main.jpg',
+    alt: 'FinSmart aktualitātes ar ziediem un krūzēm',
+  },
+  {
+    image: '/images/aktualitates-1.jpg',
+    alt: 'Kalendārs un darba plānošana',
+  },
+  {
+    image: '/images/kontakti.jpg',
+    alt: 'Roka ar pildspalvu un bloknotu',
+  },
+]
+const newsPosts = [
+  {
+    date: '05.12.2025',
+    title: 'Virsgrāmatas pārskatīšanas ceļvedis',
+    text: 'Būtiskākās pārbaudes grāmatvedības kvalitātei un mierīgākam mēneša noslēgumam.',
+  },
+  {
+    date: '14.11.2025',
+    title: 'Kā sakārtot dokumentu plūsmu mazā uzņēmumā',
+    text: 'Daži praktiski principi, kas ievieš kārtību ikdienas grāmatvedībā un atvieglo sadarbību.',
+  },
+  {
+    date: '22.10.2025',
+    title: 'Kad ir laiks mainīt grāmatvedības procesu',
+    text: 'Pazīmes, kas rāda, ka uzņēmums ir izaudzis no improvizācijas un vajadzīga strukturētāka pieeja.',
+  },
+]
 </script>
 
 <template>
@@ -317,19 +348,59 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
             <h2>Jaunumi un noderīgi padomi uzņēmumiem</h2>
           </div>
 
+          <div class="news-showcase">
+            <v-carousel
+              class="news-carousel"
+              cycle
+              height="500"
+              hide-delimiter-background
+              show-arrows="hover"
+            >
+              <template #prev="{ props }">
+                <button
+                  type="button"
+                  class="news-carousel__nav"
+                  aria-label="Iepriekšējais slaids"
+                  @click="props.onClick"
+                >
+                  <span class="news-carousel__nav-icon" aria-hidden="true">&#x2039;</span>
+                </button>
+              </template>
+
+              <template #next="{ props }">
+                <button
+                  type="button"
+                  class="news-carousel__nav"
+                  aria-label="Nākamais slaids"
+                  @click="props.onClick"
+                >
+                  <span class="news-carousel__nav-icon" aria-hidden="true">&#x203A;</span>
+                </button>
+              </template>
+
+              <v-carousel-item
+                v-for="slide in newsSlides"
+                :key="slide.image"
+              >
+                <div class="news-carousel__frame">
+                  <img :src="slide.image" :alt="slide.alt" class="news-carousel__image">
+                  <div class="news-carousel__overlay" />
+                </div>
+              </v-carousel-item>
+            </v-carousel>
+          </div>
+
           <div class="news-grid">
             <article
-              v-for="post in posts"
+              v-for="post in newsPosts"
               :key="post.title"
               class="card news-card"
             >
-              <div class="news-card__image">
-                <img :src="post.image" :alt="post.title">
-              </div>
               <div class="news-card__body">
                 <div class="news-card__date">{{ post.date }}</div>
                 <h3>{{ post.title }}</h3>
                 <p>{{ post.text }}</p>
+                <a href="#contacts" class="news-card__link">Lasīt vairāk</a>
               </div>
             </article>
           </div>
@@ -1347,31 +1418,195 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   box-shadow: 0 22px 40px rgba(18, 69, 55, 0.3);
 }
 
+.news-showcase {
+  max-width: 1180px;
+  margin: 0 auto 64px;
+  animation: fade-up 640ms ease both;
+}
+
+.news-carousel {
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.2);
+}
+
+.news-carousel :deep(.v-window__controls) {
+  padding: 0 18px;
+}
+
+.news-carousel :deep(.v-carousel__controls) {
+  gap: 8px;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(10, 39, 30, 0), rgba(10, 39, 30, 0.18));
+}
+
+.news-carousel :deep(.v-carousel__controls__item) {
+  margin: 0;
+}
+
+.news-carousel :deep(.v-btn--icon.v-carousel__controls__item) {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  opacity: 0.45;
+}
+
+.news-carousel :deep(.v-btn--icon.v-carousel__controls__item.v-btn--active) {
+  opacity: 1;
+}
+
+.news-carousel__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.news-carousel__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-carousel__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 39, 30, 0.08), rgba(10, 39, 30, 0.18));
+  pointer-events: none;
+}
+
+.news-carousel__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(241, 245, 242, 0.68);
+  color: #103225;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(12px);
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.news-carousel__nav:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(212, 175, 55, 0.32);
+}
+
+.news-carousel__nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
 }
 
 .news-card {
-  overflow: hidden;
+  min-height: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(18, 60, 52, 0.82), rgba(14, 49, 40, 0.9));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+  animation: fade-up 720ms ease both;
 }
 
-.news-card__image {
-  height: 240px;
-  overflow: hidden;
+.news-card:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.news-card:nth-child(3) {
+  animation-delay: 160ms;
 }
 
 .news-card__body {
-  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 30px 30px 32px;
 }
 
 .news-card__date {
-  margin-bottom: 14px;
-  color: #d9b889;
-  font-size: 0.8rem;
+  margin-bottom: 18px;
+  color: #d4af37;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.news-card h3 {
+  margin: 0 0 16px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.news-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.7;
+}
+
+.news-card__link {
+  position: relative;
+  margin-top: auto;
+  padding-top: 24px;
+  color: #22B14C;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.news-card__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.news-card:hover {
+  border-color: rgba(212, 175, 55, 0.32);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.18);
+}
+
+.news-card:hover .news-card__link {
+  color: #d4af37;
+}
+
+.news-card:hover .news-card__link::after {
+  transform: scaleX(1);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .contacts-card {
@@ -1463,6 +1698,19 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
     height: 420px;
     border-radius: 56px;
   }
+
+  .news-showcase {
+    margin-bottom: 56px;
+  }
+
+  .news-carousel {
+    border-radius: 32px;
+  }
+
+  .news-carousel :deep(.v-window__container),
+  .news-carousel :deep(.v-carousel-item) {
+    height: 380px !important;
+  }
 }
 
 @media (max-width: 959px) {
@@ -1477,8 +1725,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .specialists-grid,
   .services-grid,
-  .pricing-grid,
-  .news-grid {
+  .pricing-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1503,6 +1750,10 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .pricing-note p {
     font-size: 1.05rem;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1582,6 +1833,32 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .pricing-note__cta {
     width: min(100%, 320px);
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-showcase {
+    margin-bottom: 48px;
+  }
+
+  .news-carousel {
+    border-radius: 28px;
+  }
+
+  .news-carousel :deep(.v-window__container),
+  .news-carousel :deep(.v-carousel-item) {
+    height: 260px !important;
+  }
+
+  .news-carousel__nav {
+    width: 42px;
+    height: 42px;
+  }
+
+  .news-card__body {
+    padding: 28px 24px 30px;
   }
 }
 </style>
