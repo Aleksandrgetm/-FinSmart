@@ -1188,6 +1188,99 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   border-color: rgba(0, 0, 0, 0.62);
 }
 
+.pricing-grid {
+  gap: 32px;
+}
+
+.pricing-grid > .price-card,
+.pricing-grid > .price-card:nth-child(1),
+.pricing-grid > .price-card:nth-child(2),
+.pricing-grid > .price-card:nth-child(3),
+.pricing-grid > .price-card:nth-child(4),
+.pricing-grid > .price-card:nth-child(5) {
+  border-radius: 38px;
+}
+
+.price-card {
+  min-height: 392px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, #0F4A38, #0B352A);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  align-items: flex-start;
+  gap: 0;
+}
+
+.price-card--featured {
+  border-color: rgba(212, 175, 55, 0.45);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.12), rgba(15, 74, 56, 1) 35%, #0B352A);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+}
+
+.price-card .eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 24px;
+  color: #D4AF37;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.price-card h3 {
+  margin: 0 0 18px;
+  max-width: 12ch;
+  font-size: 1.48rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.price-card__list {
+  gap: 12px;
+}
+
+.price-card__list li {
+  padding-left: 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.price-card__list li::before {
+  content: "";
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  margin-right: 0;
+  border-radius: 999px;
+  color: transparent;
+  background: #D4AF37;
+}
+
+.price-card__divider {
+  width: 82px;
+  height: 3px;
+  margin: 28px 0 22px;
+  background: #20D866;
+}
+
+.price-card__price {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.3);
+}
+
+.price-card--featured:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
