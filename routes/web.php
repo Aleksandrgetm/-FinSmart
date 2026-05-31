@@ -11,6 +11,10 @@ Route::get('/', function () {
     return view('app', ['page' => 'site']);
 })->name('home');
 
+Route::get('/privatuma-politika', function () {
+    return view('app', ['page' => 'privacy']);
+})->name('privacy');
+
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');

@@ -459,9 +459,91 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
         <section id="contacts" class="section section--last">
           <div class="section__intro section__intro--centered">
-            <div class="eyebrow eyebrow--accent">Kontakti</div>
+            <div class="eyebrow eyebrow--accent">KONTAKTI</div>
             <h2>Oficiāla saziņa un skaidra pieejamība</h2>
           </div>
+
+          <article class="contacts-layout">
+            <div class="contacts-panel">
+              <div class="contacts-list">
+                <div class="contacts-detail">
+                  <span class="contacts-detail__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M7 4.75A2.75 2.75 0 0 1 9.75 2h4.5A2.75 2.75 0 0 1 17 4.75v14.5A2.75 2.75 0 0 1 14.25 22h-4.5A2.75 2.75 0 0 1 7 19.25V4.75Zm2.75-1a1 1 0 0 0-1 1v14.5a1 1 0 0 0 1 1h4.5a1 1 0 0 0 1-1V4.75a1 1 0 0 0-1-1h-4.5ZM11 17.5h2a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5Z" />
+                    </svg>
+                  </span>
+                  <div class="contacts-detail__body">
+                    <span class="contacts-detail__label">Re&#291;istr&#257;cijas numurs</span>
+                    <p>Re&#291;. Nr. 40203668380</p>
+                  </div>
+                </div>
+
+                <div class="contacts-detail">
+                  <span class="contacts-detail__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M12 2.25a6.75 6.75 0 0 1 6.75 6.75c0 4.76-5.3 10.79-6.1 11.68a.85.85 0 0 1-1.3 0C10.55 19.79 5.25 13.76 5.25 9A6.75 6.75 0 0 1 12 2.25Zm0 9.5A2.75 2.75 0 1 0 12 6.25a2.75 2.75 0 0 0 0 5.5Z" />
+                    </svg>
+                  </span>
+                  <div class="contacts-detail__body">
+                    <span class="contacts-detail__label">Adrese</span>
+                    <p>Robe&#382;u iela 5&ndash;21, Ulbroka, Stopi&#326;u pag., Ropa&#382;u nov., LV&ndash;2130</p>
+                  </div>
+                </div>
+
+                <div class="contacts-detail">
+                  <span class="contacts-detail__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M6.73 3.75h2.08c.42 0 .78.29.88.7l.64 2.56a.88.88 0 0 1-.25.86L8.7 9.2a12.34 12.34 0 0 0 6.1 6.1l1.33-1.38a.88.88 0 0 1 .86-.25l2.56.64c.41.1.7.46.7.88v2.08a1.48 1.48 0 0 1-1.48 1.48h-.52C10.26 18.75 5.25 13.74 5.25 7.73v-.5a1.48 1.48 0 0 1 1.48-1.48Z" />
+                    </svg>
+                  </span>
+                  <div class="contacts-detail__body">
+                    <span class="contacts-detail__label">Telefoni</span>
+                    <p><a href="tel:+37126358426">Evija &ndash; 26358426</a></p>
+                    <p><a href="tel:+37129423614">Ing&#363;na &ndash; 29423614</a></p>
+                  </div>
+                </div>
+
+                <div class="contacts-detail">
+                  <span class="contacts-detail__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M4 5.25A2.25 2.25 0 0 1 6.25 3h11.5A2.25 2.25 0 0 1 20 5.25v13.5A2.25 2.25 0 0 1 17.75 21H6.25A2.25 2.25 0 0 1 4 18.75V5.25Zm2.56-.75a.75.75 0 0 0-.48 1.33l5.44 4.56a.75.75 0 0 0 .96 0l5.44-4.56a.75.75 0 0 0-.48-1.33H6.56Zm11.94 3.3-5.06 4.24a2.25 2.25 0 0 1-2.88 0L5.5 7.8v10.95c0 .41.34.75.75.75h11.5c.41 0 .75-.34.75-.75V7.8Z" />
+                    </svg>
+                  </span>
+                  <div class="contacts-detail__body">
+                    <span class="contacts-detail__label">E-pasts</span>
+                    <p><a href="mailto:info@finsmart.lv">info@finsmart.lv</a></p>
+                  </div>
+                </div>
+
+                <div class="contacts-detail">
+                  <span class="contacts-detail__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path d="M12 2.75A9.25 9.25 0 1 1 2.75 12 9.26 9.26 0 0 1 12 2.75Zm0 1.5A7.75 7.75 0 1 0 19.75 12 7.76 7.76 0 0 0 12 4.25Zm.75 3.5v3.94l2.77 1.6a.75.75 0 0 1-.75 1.3l-3.15-1.82a.75.75 0 0 1-.37-.65V7.75a.75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                  </span>
+                  <div class="contacts-detail__body">
+                    <span class="contacts-detail__label">Darba laiks</span>
+                    <p>Pirmdiena&ndash;Piektdiena, 09:00&ndash;18:00</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contacts-panel__footer">
+                <a href="mailto:info@finsmart.lv" class="btn btn--primary contacts-panel__cta">
+                  SAZIN&#256;TIES AR MUMS
+                </a>
+              </div>
+            </div>
+
+            <div class="contacts-map">
+              <iframe
+                title="Google Map - SIA E&amp;I FinSmart"
+                src="https://maps.google.com/maps?q=Robe%C5%BEu%20iela%205%E2%80%9321%2C%20Ulbroka%2C%20Stopi%C5%86u%20pag.%2C%20Ropa%C5%BEu%20nov.%2C%20LV%E2%80%932130&z=15&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </article>
 
           <article class="contacts-card card">
             <div class="contacts-card__content">
@@ -491,20 +573,48 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
       <footer class="footer">
         <p>© 2025 SIA E&I FinSmart</p>
         <p>Visas tiesības aizsargātas</p>
-        <p>Privātuma politika | Sīkdatņu paziņojums</p>
+        <p>
+          <a :href="props.routes.privacy ?? '/privatuma-politika'">Privātuma politika</a>
+          |
+          <a :href="`${props.routes.privacy ?? '/privatuma-politika'}#cookies`">Sīkdatņu paziņojums</a>
+        </p>
       </footer>
     </div>
   </v-app>
 </template>
 
 <style scoped>
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&display=swap');
+
+:global(body),
+:global(p),
+:global(span),
+:global(a),
+:global(button),
+:global(input),
+:global(textarea),
+:global(li) {
+  font-family: "Source Serif 4", serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+:global(h1),
+:global(h2),
+:global(h3),
+:global(h4),
+:global(h5),
+:global(h6) {
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
 
 .site-shell {
   min-height: 100vh;
   background: #103225;
   color: #f7f7f3;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Source Serif 4", serif;
 }
 
 .site-shell,
@@ -512,7 +622,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .site-shell input,
 .site-shell textarea,
 .site-shell select {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Source Serif 4", serif;
 }
 
 .topbar {
@@ -561,8 +671,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 .brand__text strong {
   font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .brand__text span {
@@ -584,8 +694,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   color: rgba(247, 247, 243, 0.82);
   text-decoration: none;
   font-size: 0.94rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   padding: 12px 10px;
   transition: color 180ms ease;
@@ -644,8 +754,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   color: rgba(247, 247, 243, 0.82);
   font: inherit;
   font-size: 0.94rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   cursor: pointer;
   text-align: left;
 }
@@ -664,8 +774,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
@@ -748,8 +858,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 .hero h1,
 .section__intro h2 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 700;
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
@@ -759,16 +869,16 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .news-card h3,
 .contacts-card h3,
 .contacts-card h4 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: "Source Serif 4", serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .hero h1 {
   margin: 0 0 20px;
   font-size: clamp(1.85rem, 3.15vw, 2.95rem);
   line-height: 1.05;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.015em;
   max-width: 24ch;
   margin-left: auto;
@@ -952,8 +1062,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   margin: 0 0 18px;
   font-size: clamp(1.9rem, 2.8vw, 2.7rem);
   line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .about-feature__content p {
@@ -1016,8 +1126,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   margin: 0 0 12px;
   font-size: 1.22rem;
   line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .specialist-card h3,
@@ -1039,7 +1149,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .specialist-card h3 {
   margin-bottom: 18px;
   font-size: clamp(1.75rem, 2.8vw, 2.4rem);
-  letter-spacing: -0.03em;
+  letter-spacing: 0.01em;
 }
 
 .specialist-card p {
@@ -1126,7 +1236,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   gap: 18px;
   padding: 30px 28px 34px;
   text-align: left;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Source Serif 4", serif;
 }
 
 .service-card__number {
@@ -1155,18 +1265,18 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .service-card h3 {
   width: min(62%, 14ch);
   margin: 0;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Source Serif 4", serif;
   font-size: 1.65rem;
   line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 
 .service-card p {
   max-width: 24ch;
   margin: 0;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Source Serif 4", serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.7;
@@ -1272,8 +1382,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   margin: 0 0 12px;
   font-size: 1.22rem;
   line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   max-width: 12ch;
 }
 
@@ -1418,7 +1528,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   max-width: 12ch;
   font-size: 1.48rem;
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .price-card__list {
@@ -1628,7 +1738,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 .news-card h3 {
   margin: 0 0 16px;
   font-size: 1.32rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.25;
   color: #ffffff;
 }
@@ -1687,39 +1797,150 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 }
 
-.contacts-card {
-  padding: 34px;
-}
-
-.contacts-card__content {
+.contacts-layout {
+  max-width: 1180px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.25fr 1fr 0.9fr;
-  gap: 26px;
+  grid-template-columns: 1fr 1.1fr;
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+  background: rgba(8, 31, 24, 0.88);
 }
 
-.contacts-block {
-  padding: 10px 6px;
+.contacts-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 42px 40px;
+  background: #0f4a38;
 }
 
-.contacts-block h3,
-.contacts-block h4 {
-  margin: 0 0 14px;
-  font-size: 1.16rem;
+.contacts-list {
+  display: grid;
+  gap: 14px;
+}
+
+.contacts-detail {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.contacts-detail__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #20D866;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.18);
+}
+
+.contacts-detail__icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.contacts-detail__label {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.contacts-block a {
-  color: #f5dfbe;
+.contacts-detail__body p {
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.62;
+}
+
+.contacts-detail__body p + p {
+  margin-top: 4px;
+}
+
+.contacts-detail__body a {
+  color: #ffffff;
   text-decoration: none;
 }
 
+.contacts-detail__body a:hover,
+.contacts-detail__body a:focus-visible {
+  color: #d4af37;
+}
+
+.contacts-panel__footer {
+  display: grid;
+  gap: 0;
+  align-items: start;
+}
+
+.contacts-panel__cta {
+  width: fit-content;
+  min-width: 250px;
+  justify-content: center;
+  background: linear-gradient(180deg, #2f7a66, #276854);
+  color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 28px rgba(7, 27, 21, 0.18);
+}
+
+.contacts-panel__cta:hover,
+.contacts-panel__cta:focus-visible {
+  background: linear-gradient(180deg, #36836e, #2b705b);
+  box-shadow: 0 16px 32px rgba(7, 27, 21, 0.22);
+  transform: translateY(-1px);
+}
+
+.contacts-map {
+  position: relative;
+  min-height: 100%;
+  background: #0c281f;
+}
+
+.contacts-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+  filter: saturate(0.72) contrast(1.08) brightness(0.88);
+}
+
+.contacts-card {
+  display: none;
+}
+
 .footer {
-  padding: 34px 24px 42px;
+  padding: 26px 24px 42px;
   text-align: center;
   color: rgba(247, 247, 243, 0.66);
   font-size: 0.86rem;
   line-height: 1.8;
+}
+
+.footer a {
+  color: rgba(247, 247, 243, 0.82);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: #d4af37;
 }
 
 @media (max-width: 1260px) {
@@ -1736,9 +1957,16 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 @media (max-width: 1040px) {
-  .about-feature,
-  .contacts-card__content {
+  .about-feature {
     grid-template-columns: 1fr;
+  }
+
+  .contacts-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacts-map {
+    min-height: 420px;
   }
 
   .specialist-card {
@@ -1833,6 +2061,10 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   .news-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .contacts-panel {
+    padding: 36px 32px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1867,14 +2099,32 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 
   .card,
-  .contacts-card {
+  .contacts-layout {
     border-radius: 24px;
   }
 
-  .contacts-card,
   .specialist-card,
   .price-card {
     padding: 22px;
+  }
+
+  .contacts-panel {
+    padding: 32px 24px;
+    gap: 26px;
+  }
+
+  .contacts-detail {
+    grid-template-columns: 46px minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .contacts-panel__cta {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contacts-map {
+    min-height: 320px;
   }
 
   .price-card {

@@ -13,6 +13,7 @@
         ],
         'routes' => [
             'home' => route('home'),
+            'privacy' => route('privacy'),
             'login' => route('login'),
             'dashboard' => auth()->check() ? route('dashboard') : '/dashboard',
             'logout' => auth()->check() ? route('logout') : null,
