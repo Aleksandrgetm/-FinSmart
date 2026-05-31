@@ -43,37 +43,37 @@ const services = [
     number: '01',
     title: 'Pilna cikla grāmatvedība',
     image: '/images/pakalpojumi-1.jpg',
-    text: 'Dokumentu apstrāde, uzskaite, deklarācijas, finanšu pārskati un ikmēneša atbalsts ikdienas procesos.',
+    text: 'Nodrošinām pilnu grāmatvedības ciklu – no dokumentu apstrādes līdz nodokļu deklarācijām, finanšu pārskatiem un ikmēneša atskaitēm.',
   },
   {
     number: '02',
     title: 'Grāmatvedība pašnodarbinātajiem',
     image: '/images/pakalpojumi-2.png',
-    text: 'Ieņēmumu un izdevumu uzskaite, atskaites EDS un profesionālas konsultācijas saprotamā formā.',
+    text: 'Grāmatvedība saimnieciskās darbības veicējiem (pašnodarbinātajiem) -ienākumu/izdevumu uzskaite, nodokļu deklarācijas un atskaites EDS.',
   },
   {
     number: '03',
     title: 'Algu aprēķins un personāla uzskaite',
     image: '/images/pakalpojumi-3.jpg',
-    text: 'Algu aprēķins, līgumi, atvaļinājumi, slimības lapas un personāla dokumenti bez lieka sarežģījuma.',
+    text: 'Darba algas un nodokļu aprēķins, atskaites VID, slimības lapas, atvaļinājumi, darba līgumi un citi personāla dokumenti.',
   },
   {
     number: '04',
     title: 'Nodokļu atskaites un EDS administrēšana',
     image: '/images/pakalpojumi-4.jpg',
-    text: 'Sagatavošana, iesniegšana un saziņa ar VID, ievērojot termiņus un saglabājot skaidru procesu.',
+    text: 'Sagatavojam un iesniedzam nodokļu deklarācijas EDS, pārvaldām ziņojumus un nodrošinām saziņu ar VID.',
   },
   {
     number: '05',
     title: 'Konsultācijas',
     image: '/images/pakalpojumi-5.png',
-    text: 'Palīdzam ar nodokļu, grāmatvedības un uzņēmējdarbības uzsākšanas jautājumiem.',
+    text: 'Profesionālas konsultācijas par grāmatvedību, nodokļiem, uzņēmējdarbības uzsākšanu un dažādiem ar finanšu pārvaldību saistītiem jautājumiem.',
   },
   {
     number: '06',
     title: 'Gada pārskata sagatavošana',
     image: '/images/pakalpojumi-6.png',
-    text: 'Bilance, PZA un pilns atbalsts gada pārskatu sagatavošanā ar uzticamu pārbaudes procesu.',
+    text: 'Sagatavojam gada pārskatus mazajiem, vidējiem un lielajiem uzņēmumiem – no bilances un PZA līdz naudas plūsmas pārskatam, pašu kapitāla izmaiņu pārskatam un pielikumiem. Nepieciešamības gadījumā nodrošinām sadarbību ar revidentiem.',
   },
 ]
 
@@ -236,7 +236,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
         <section id="services" class="section">
           <div class="section__intro section__intro--centered">
             <div class="eyebrow eyebrow--accent">Pakalpojumi</div>
-            <h2>Grāmatvedības pakalpojumi ar skaidru struktūru</h2>
+            <h2>Grāmatvedība, kas dod skaidrību un pārliecību</h2>
             <p>
               Sniedzam pilna cikla grāmatvedības pakalpojumus un profesionālas konsultācijas – no ikmēneša dokumentu apstrādes un uzskaites līdz nodokļu deklarācijām un gada pārskatiem.  Mūsu pieeja apvieno precizitāti, caurspīdīgumu un atbalstu, lai finanšu uzskaite būtu skaidrs un uzticams pamats lēmumu pieņemšanai.
             </p>
@@ -931,21 +931,26 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  align-items: flex-start;
+  gap: 18px;
   padding: 30px 28px 34px;
+  text-align: left;
+  font-family: "Montserrat", sans-serif;
 }
 
 .service-card__number {
-  margin-bottom: 14px;
+  margin: 0;
   color: #ffffff;
-  font-size: 1.05rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
 .service-card__underline {
   width: 48px;
   height: 2px;
-  margin-bottom: 82px;
+  margin: 0;
   background: #22d15f;
 }
 
@@ -957,19 +962,24 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .service-card h3 {
-  max-width: 11ch;
-  margin: 0 0 18px;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  width: min(62%, 14ch);
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .service-card p {
-  max-width: 18ch;
+  max-width: 24ch;
   margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.65;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  opacity: 0.9;
 }
 
 .pricing-grid {
