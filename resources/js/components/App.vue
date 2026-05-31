@@ -5,6 +5,7 @@ const logoUrl = '/images/Logo.png'
 const heroImage = '/images/kontakti.jpg'
 const expertOneImage = '/images/2-person.jpg'
 const expertTwoImage = '/images/1-person.jpg'
+const pricingImage = '/images/cenas.jpg'
 
 const menuOpen = ref(false)
 
@@ -81,28 +82,28 @@ const pricing = [
   {
     title: 'Guloša kompānija',
     price: '30 EUR / mēn.',
-    points: ['Bez darbiniekiem', 'Bez darījumiem', 'Pamata uzraudzība un termiņu kontrole'],
+    points: ['Bez darbiniekiem', 'Bez darījumiem'],
   },
   {
     title: 'Mikro vai pašnodarbinātais',
     price: '70–140 EUR / mēn.',
-    points: ['1 darbinieks', 'Līdz 25 darījumiem mēnesī', 'EDS atskaites un ikdienas atbalsts'],
+    points: ['1 darbinieks', 'Līdz 25 darījumiem mēnesī'],
     featured: true,
   },
   {
     title: 'Aktīva kompānija',
     price: '140–250 EUR / mēn.',
-    points: ['Līdz 5 darbiniekiem', 'Līdz 100 darījumiem mēnesī', 'Regulāra finanšu kārtība'],
+    points: ['Līdz 5 darbiniekiem', 'Līdz 100 darījumiem mēnesī'],
   },
   {
     title: 'Bizness',
     price: '250–360 EUR / mēn.',
-    points: ['Līdz 10 darbiniekiem', 'Līdz 200 darījumiem mēnesī', 'Plašāka uzskaite un ikmēneša koordinācija'],
+    points: ['Līdz 10 darbiniekiem', 'Līdz 200 darījumiem mēnesī'],
   },
   {
     title: 'Individuāli noteikts apjoms',
-    price: 'Sākot no 360 EUR / mēn.',
-    points: ['Lielāki uzņēmumi', 'Sarežģītāki procesi', 'Pielāgots sadarbības modelis'],
+    price: 'Pēc vienošanās, sākot no 360 EUR / mēn.',
+    points: ['Virs 200 darījumiem vai sarežģīta struktūra'],
   },
 ]
 
@@ -235,7 +236,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
         <section id="services" class="section">
           <div class="section__intro section__intro--centered">
-            <div class="eyebrow eyebrow--accent">Pakalpojumi</div>
+            <div class="eyebrow eyebrow--accent">Mūsu pakalpojumi</div>
             <h2>Grāmatvedība, kas dod skaidrību un pārliecību</h2>
             <p>
               Sniedzam pilna cikla grāmatvedības pakalpojumus un profesionālas konsultācijas – no ikmēneša dokumentu apstrādes un uzskaites līdz nodokļu deklarācijām un gada pārskatiem.  Mūsu pieeja apvieno precizitāti, caurspīdīgumu un atbalstu, lai finanšu uzskaite būtu skaidrs un uzticams pamats lēmumu pieņemšanai.
@@ -265,10 +266,14 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
         <section id="pricing" class="section">
           <div class="section__intro section__intro--centered">
             <div class="eyebrow eyebrow--accent">Cenas</div>
-            <h2>Pārskatāmi tarifi dažādiem uzņēmuma posmiem</h2>
+            <h2>Pārskatāmas cenas un godīga sadarbība</h2>
             <p>
-              Cenas veidojam individuāli, ņemot vērā uzņēmuma specifiku un faktiskos darba apjomus, bet sākuma orientieri ir skaidri un saprotami.
+              Cenas veidojam individuāli, ņemot vērā uzņēmuma specifiku un faktiskos darba apjomus.  Ja sākotnēji nav iespējams precīzi noteikt pastāvīgo maksu vai uzņēmums atrodas izaugsmes posmā, paredzam izvērtēšanas periodu. Tas ļauj noteikt godīgu un pamatotu cenu pēc apjomu stabilizēšanās.
             </p>
+          </div>
+
+          <div class="pricing-hero">
+            <img :src="pricingImage" alt="FinSmart komanda" class="pricing-hero__image">
           </div>
 
           <div class="pricing-grid">
@@ -279,10 +284,11 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
             >
               <div class="eyebrow">{{ plan.featured ? 'Ieteicamā izvēle' : 'Tarifs' }}</div>
               <h3>{{ plan.title }}</h3>
-              <div class="price-card__price">{{ plan.price }}</div>
               <ul class="price-card__list">
                 <li v-for="point in plan.points" :key="point">{{ point }}</li>
               </ul>
+              <div class="price-card__divider" />
+              <div class="price-card__price">{{ plan.price }}</div>
             </article>
           </div>
         </section>
@@ -354,7 +360,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 <style scoped>
 .site-shell {
   min-height: 100vh;
-  background: #0f2d1e;
+  background: #103225;
   color: #f7f7f3;
   font-family: "Montserrat", sans-serif;
 }
@@ -560,7 +566,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .eyebrow--accent {
-  color: #d9b889;
+  color: #22B14C;
 }
 
 .hero h1,
@@ -951,7 +957,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   width: 48px;
   height: 2px;
   margin: 0;
-  background: #22d15f;
+  background: #22B14C;
 }
 
 .service-card h3,
@@ -984,35 +990,114 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.pricing-grid > .price-card {
+  grid-column: span 2;
+}
+
+.pricing-grid > .price-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.pricing-grid > .price-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.pricing-hero {
+  width: 100vw;
+  height: 520px;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 60px;
+  margin-bottom: 80px;
+  border-radius: 80px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
 }
 
 .price-card {
-  padding: 26px 22px;
-  background: linear-gradient(180deg, rgba(244, 239, 229, 0.98), rgba(230, 217, 196, 0.96));
-  color: #17382e;
+  min-height: 480px;
+  padding: 32px 28px 34px;
+  border-radius: 38px;
+  border: 1px solid rgba(0, 0, 0, 0.38);
+  background: #0f2d1e;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+  color: #f6f5ee;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.pricing-grid > .price-card:nth-child(1),
+.pricing-grid > .price-card:nth-child(4) {
+  border-radius: 0 38px 0 38px;
+}
+
+.pricing-grid > .price-card:nth-child(2) {
+  border-radius: 38px;
+}
+
+.pricing-grid > .price-card:nth-child(3),
+.pricing-grid > .price-card:nth-child(5) {
+  border-radius: 38px 0 38px 0;
 }
 
 .price-card--featured {
-  background: linear-gradient(180deg, #d6b788, #c5a170);
+  border-color: rgba(0, 0, 0, 0.46);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.2);
 }
 
 .price-card .eyebrow,
 .price-card h3,
 .price-card__price,
 .price-card__list li {
-  color: #17382e;
+  color: #f6f5ee;
 }
 
 .price-card .eyebrow {
-  margin-bottom: 14px;
+  display: none;
+  margin-bottom: 8px;
+}
+
+.price-card--featured .eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 10px;
+  color: #d4af37;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.price-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+  max-width: 12ch;
 }
 
 .price-card__price {
-  margin-bottom: 18px;
-  font-size: 1.35rem;
-  font-weight: 700;
+  margin-top: 0;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #ffffff;
 }
 
 .price-card__list {
@@ -1023,10 +1108,84 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   gap: 10px;
 }
 
+.price-card__list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.price-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  margin-right: 0;
+  border-radius: 999px;
+  background: #22B14C;
+}
+
+.price-card__divider {
+  width: 90px;
+  height: 3px;
+  margin: 14px 0 10px;
+  border-radius: 999px;
+  background: #22B14C;
+}
+
 .price-card__list li::before {
   content: "•";
   margin-right: 10px;
   color: rgba(23, 56, 46, 0.72);
+}
+
+.price-card__list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 1.04rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.price-card__list li::before {
+  content: "➤";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  background: transparent;
+}
+
+.price-card__list li {
+  padding-left: 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.price-card__list li::before {
+  content: "";
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  color: transparent;
+  background: #22B14C;
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 0, 0, 0.56);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.22);
+}
+
+.price-card--featured:hover {
+  border-color: rgba(0, 0, 0, 0.62);
 }
 
 .news-grid {
@@ -1093,7 +1252,14 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 @media (max-width: 1260px) {
   .pricing-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+  }
+
+  .pricing-grid > .price-card,
+  .pricing-grid > .price-card:nth-child(4),
+  .pricing-grid > .price-card:nth-child(5) {
+    grid-column: auto;
+    border-radius: 38px;
   }
 }
 
@@ -1133,6 +1299,11 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   .news-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .pricing-hero {
+    height: 420px;
+    border-radius: 56px;
+  }
 }
 
 @media (max-width: 959px) {
@@ -1159,6 +1330,11 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   .hero__inner {
     min-height: 680px;
     padding-top: 72px;
+  }
+
+  .pricing-hero {
+    margin-top: 48px;
+    margin-bottom: 64px;
   }
 }
 
@@ -1204,6 +1380,12 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
     padding: 22px;
   }
 
+  .price-card {
+    min-height: auto;
+    padding: 26px 22px 28px;
+    border-radius: 32px;
+  }
+
   .specialist-card {
     border-radius: 28px;
   }
@@ -1212,6 +1394,13 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
     height: 280px;
     min-height: 280px;
     border-radius: 20px;
+  }
+
+  .pricing-hero {
+    height: 280px;
+    margin-top: 40px;
+    margin-bottom: 56px;
+    border-radius: 32px;
   }
 }
 </style>
