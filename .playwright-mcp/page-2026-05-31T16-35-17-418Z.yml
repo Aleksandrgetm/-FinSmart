@@ -1,0 +1,215 @@
+- generic [ref=e5]:
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - link "FinSmart logo SIA E&I FinSmart" [ref=e8] [cursor=pointer]:
+        - /url: "#home"
+        - img "FinSmart logo" [ref=e9]
+        - strong [ref=e11]: SIA E&I FinSmart
+      - navigation [ref=e12]:
+        - link "Sākums" [ref=e13] [cursor=pointer]:
+          - /url: "#home"
+          - generic [ref=e14]: Sākums
+        - link "Par mums" [ref=e15] [cursor=pointer]:
+          - /url: "#about"
+          - generic [ref=e16]: Par mums
+        - link "Pakalpojumi" [ref=e17] [cursor=pointer]:
+          - /url: "#services"
+          - generic [ref=e18]: Pakalpojumi
+        - link "Cenas" [ref=e19] [cursor=pointer]:
+          - /url: "#pricing"
+          - generic [ref=e20]: Cenas
+        - link "Aktualitātes" [ref=e21] [cursor=pointer]:
+          - /url: "#news"
+          - generic [ref=e22]: Aktualitātes
+        - link "Kontakti" [ref=e23] [cursor=pointer]:
+          - /url: "#contacts"
+          - generic [ref=e24]: Kontakti
+      - button "Izvēlne" [ref=e26] [cursor=pointer]
+  - main [ref=e27]:
+    - generic [ref=e32]:
+      - heading "Grāmatvedība ar gudru skatījumu un līdzsvaru skaitļos" [level=1] [ref=e33]
+      - paragraph [ref=e34]: E&I FinSmart – tur, kur cipari sastopas ar cilvēcīgu un saprotamu pieeju
+      - generic [ref=e35]:
+        - link "UZZINI VAIRĀK" [ref=e36] [cursor=pointer]:
+          - /url: "#about"
+        - link "Skatīt pakalpojumus" [ref=e37] [cursor=pointer]:
+          - /url: "#services"
+    - generic [ref=e39]:
+      - article [ref=e40]:
+        - img "FinSmart logo" [ref=e42]
+        - generic [ref=e43]:
+          - generic [ref=e44]: Par mums
+          - paragraph [ref=e45]: E&I FinSmart ir grāmatvedības uzņēmums, kas tic, ka veiksmīga finanšu pārvaldība ir balanss starp precizitāti, profesionālām zināšanām un cilvēcīgu attieksmi.
+          - paragraph [ref=e46]: Mēs strādājam godīgi, skaidri un ar atbildību pret katru klientu – radot kārtību, drošību un mieru finanšu procesos. Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un justies droši ikvienā attīstības posmā. Mēs esam partneri, uz kuriem var paļauties – ilgtspējīgi, stabili un ar skaidru skatījumu uz nākotni.
+      - generic [ref=e47]:
+        - article [ref=e48]:
+          - img "Evija Valaine – Auziņa" [ref=e50]
+          - generic [ref=e51]:
+            - generic [ref=e52]: Par mums
+            - heading "Evija Valaine – Auziņa" [level=3] [ref=e53]
+            - paragraph [ref=e54]: Sertificēta grāmatvede ar vairāk nekā desmit gadu pieredzi finanšu uzskaitē un nodokļu jautājumos. Karjeras laikā Evija strādājusi dažādos uzņēmumos un industrijās, uzkrājot plašu profesionālo skatījumu un spēju ātri pielāgoties katra klienta situācijai. Viņas darba pamats ir struktūra, precizitāte un saprotama komunikācija, kas ļauj sarežģītos jautājumus izskaidrot vienkāršā un cilvēcīgā valodā.
+            - paragraph [ref=e55]: Cilvēciska komunikācija, atvērtība un pieejamība ir īpašības, kas caurstrāvo Evijas darbu un palīdz ieraudzīt klienta situāciju plašāk – ne tikai ciparos, bet arī procesos, cilvēkos un attīstības mērķos. Evija tic, ka grāmatvedība ir stāsts par uzticēšanos un sakārtotiem procesiem, uz kuru pamata var droši attīstīt uzņēmējdarbību.
+        - article [ref=e56]:
+          - img "Ingūna Meļņikova" [ref=e58]
+          - generic [ref=e59]:
+            - generic [ref=e60]: Par mums
+            - heading "Ingūna Meļņikova" [level=3] [ref=e61]
+            - paragraph [ref=e62]: Praktiska, analītiska un sirsnīga grāmatvede ar gandrīz desmit gadu pieredzi finanšu uzskaitē, nodokļu administrēšanā un procesu vadībā. Darbs ar dažādu profilu un struktūru uzņēmumiem devis Ingūnai profesionāli plašu skatījumu un spēju pielāgot risinājumus katra klienta situācijai. Viņas darbā harmoniski apvienojas precizitāte, analītiska domāšana un skaidra komunikācija.
+            - paragraph [ref=e63]: Atvērtība un pieejamība ļauj Ingūnai ieraudzīt klienta vajadzības ne tikai datos, bet arī procesos, cilvēkos un ilgtermiņa mērķos. Viņa spēj sarežģītas situācijas sadalīt saprotamos, praktiski īstenojamos soļos, radot drošu pamatu uzņēmuma stabilai attīstībai un skaidrai finanšu pārvaldībai.
+    - generic [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]: Mūsu pakalpojumi
+        - heading "Grāmatvedība, kas dod skaidrību un pārliecību" [level=2] [ref=e67]
+        - paragraph [ref=e68]: Sniedzam pilna cikla grāmatvedības pakalpojumus un profesionālas konsultācijas – no ikmēneša dokumentu apstrādes un uzskaites līdz nodokļu deklarācijām un gada pārskatiem. Mūsu pieeja apvieno precizitāti, caurspīdīgumu un atbalstu, lai finanšu uzskaite būtu skaidrs un uzticams pamats lēmumu pieņemšanai.
+      - generic [ref=e69]:
+        - article [ref=e70]:
+          - generic [ref=e71]:
+            - img "Pilna cikla grāmatvedība" [ref=e72]
+            - generic [ref=e74]:
+              - generic [ref=e75]: "01."
+              - heading "Pilna cikla grāmatvedība" [level=3] [ref=e77]
+              - paragraph [ref=e78]: Nodrošinām pilnu grāmatvedības ciklu – no dokumentu apstrādes līdz nodokļu deklarācijām, finanšu pārskatiem un ikmēneša atskaitēm.
+        - article [ref=e79]:
+          - generic [ref=e80]:
+            - img "Grāmatvedība pašnodarbinātajiem" [ref=e81]
+            - generic [ref=e83]:
+              - generic [ref=e84]: "02."
+              - heading "Grāmatvedība pašnodarbinātajiem" [level=3] [ref=e86]
+              - paragraph [ref=e87]: Grāmatvedība saimnieciskās darbības veicējiem (pašnodarbinātajiem) -ienākumu/izdevumu uzskaite, nodokļu deklarācijas un atskaites EDS.
+        - article [ref=e88]:
+          - generic [ref=e89]:
+            - img "Algu aprēķins un personāla uzskaite" [ref=e90]
+            - generic [ref=e92]:
+              - generic [ref=e93]: "03."
+              - heading "Algu aprēķins un personāla uzskaite" [level=3] [ref=e95]
+              - paragraph [ref=e96]: Darba algas un nodokļu aprēķins, atskaites VID, slimības lapas, atvaļinājumi, darba līgumi un citi personāla dokumenti.
+        - article [ref=e97]:
+          - generic [ref=e98]:
+            - img "Nodokļu atskaites un EDS administrēšana" [ref=e99]
+            - generic [ref=e101]:
+              - generic [ref=e102]: "04."
+              - heading "Nodokļu atskaites un EDS administrēšana" [level=3] [ref=e104]
+              - paragraph [ref=e105]: Sagatavojam un iesniedzam nodokļu deklarācijas EDS, pārvaldām ziņojumus un nodrošinām saziņu ar VID.
+        - article [ref=e106]:
+          - generic [ref=e107]:
+            - img "Konsultācijas" [ref=e108]
+            - generic [ref=e110]:
+              - generic [ref=e111]: "05."
+              - heading "Konsultācijas" [level=3] [ref=e113]
+              - paragraph [ref=e114]: Profesionālas konsultācijas par grāmatvedību, nodokļiem, uzņēmējdarbības uzsākšanu un dažādiem ar finanšu pārvaldību saistītiem jautājumiem.
+        - article [ref=e115]:
+          - generic [ref=e116]:
+            - img "Gada pārskata sagatavošana" [ref=e117]
+            - generic [ref=e119]:
+              - generic [ref=e120]: "06."
+              - heading "Gada pārskata sagatavošana" [level=3] [ref=e122]
+              - paragraph [ref=e123]: Sagatavojam gada pārskatus mazajiem, vidējiem un lielajiem uzņēmumiem – no bilances un PZA līdz naudas plūsmas pārskatam, pašu kapitāla izmaiņu pārskatam un pielikumiem. Nepieciešamības gadījumā nodrošinām sadarbību ar revidentiem.
+    - generic [ref=e124]:
+      - generic [ref=e125]:
+        - generic [ref=e126]: Cenas
+        - heading "Pārskatāmas cenas un godīga sadarbība" [level=2] [ref=e127]
+        - paragraph [ref=e128]: Cenas veidojam individuāli, ņemot vērā uzņēmuma specifiku un faktiskos darba apjomus. Ja sākotnēji nav iespējams precīzi noteikt pastāvīgo maksu vai uzņēmums atrodas izaugsmes posmā, paredzam izvērtēšanas periodu. Tas ļauj noteikt godīgu un pamatotu cenu pēc apjomu stabilizēšanās.
+      - img "FinSmart komanda" [ref=e130]
+      - generic [ref=e131]:
+        - article [ref=e132]:
+          - generic [ref=e133]: Tarifs
+          - heading "Guloša kompānija" [level=3] [ref=e134]
+          - list [ref=e135]:
+            - listitem [ref=e136]: Bez darbiniekiem
+            - listitem [ref=e137]: Bez darījumiem
+          - generic [ref=e139]: 30 EUR / mēn.
+        - article [ref=e140]:
+          - generic [ref=e141]: Ieteicamā izvēle
+          - heading "Mikro vai pašnodarbinātais" [level=3] [ref=e142]
+          - list [ref=e143]:
+            - listitem [ref=e144]: 1 darbinieks
+            - listitem [ref=e145]: Līdz 25 darījumiem mēnesī
+          - generic [ref=e147]: 70–140 EUR / mēn.
+        - article [ref=e148]:
+          - generic [ref=e149]: Tarifs
+          - heading "Aktīva kompānija" [level=3] [ref=e150]
+          - list [ref=e151]:
+            - listitem [ref=e152]: Līdz 5 darbiniekiem
+            - listitem [ref=e153]: Līdz 100 darījumiem mēnesī
+          - generic [ref=e155]: 140–250 EUR / mēn.
+        - article [ref=e156]:
+          - generic [ref=e157]: Tarifs
+          - heading "Bizness" [level=3] [ref=e158]
+          - list [ref=e159]:
+            - listitem [ref=e160]: Līdz 10 darbiniekiem
+            - listitem [ref=e161]: Līdz 200 darījumiem mēnesī
+          - generic [ref=e163]: 250–360 EUR / mēn.
+        - article [ref=e164]:
+          - generic [ref=e165]: Tarifs
+          - heading "Individuāli noteikts apjoms" [level=3] [ref=e166]
+          - list [ref=e167]:
+            - listitem [ref=e168]: Virs 200 darījumiem vai sarežģīta struktūra
+          - generic [ref=e170]: Pēc vienošanās, sākot no 360 EUR / mēn.
+      - generic [ref=e171]:
+        - paragraph [ref=e172]: Katra klienta situācija tiek izvērtēta individuāli, ņemot vērā uzņēmuma darbības īpatnības, darījumu sarežģītību, nozares specifiku un papildu nepieciešamo atskaišu apjomu. Cena netiek noteikta tikai pēc darījumu vai darbinieku skaita – to ietekmē arī grāmatvedības procesa sarežģītība, informācijas apjoms, datu kvalitāte un vadības vai valsts institūciju pieprasītās atskaites. Tāpēc faktiskā maksa var atšķirties no norādītā diapazona.
+        - paragraph [ref=e173]: Lai sagatavotu Jūsu uzņēmumam individuālu un precīzu cenu piedāvājumu, lūdzam aizpildīt klienta anketu. Pēc tās saņemšanas ar Jums sazināsimies, lai precizētu detaļas un piedāvātu piemērotāko risinājumu. Ja rodas neskaidrības, droši sazinieties ar mums – anketu varam aizpildīt arī kopīgi sarunas laikā.
+        - link "Aizpildīt anketu" [ref=e174] [cursor=pointer]:
+          - /url: https://docs.google.com/forms/d/e/1FAIpQLSccgZXgt-UK2phQe2qu8voMMwL4K5ndYwo13wDdVNXXzf0mCw/viewform?pli=1
+    - generic [ref=e175]:
+      - generic [ref=e176]:
+        - generic [ref=e177]: Aktualitātes
+        - heading "Jaunumi un noderīgi padomi uzņēmumiem" [level=2] [ref=e178]
+      - generic [ref=e180]:
+        - generic [ref=e181]:
+          - img "FinSmart aktualitātes ar ziediem un krūzēm" [ref=e186]
+          - generic:
+            - button "Iepriekšējais slaids" [ref=e187] [cursor=pointer]:
+              - generic [ref=e188]: ‹
+            - button "Nākamais slaids" [ref=e189] [cursor=pointer]:
+              - generic [ref=e190]: ›
+        - generic [ref=e191]:
+          - button "Carousel slide 1 of 3" [ref=e192] [cursor=pointer]
+          - button "Carousel slide 2 of 3" [ref=e195] [cursor=pointer]
+          - button "Carousel slide 3 of 3" [ref=e198] [cursor=pointer]
+      - generic [ref=e201]:
+        - article [ref=e202]:
+          - generic [ref=e203]:
+            - generic [ref=e204]: 05.12.2025
+            - heading "Virsgrāmatas pārskatīšanas ceļvedis" [level=3] [ref=e205]
+            - paragraph [ref=e206]: Būtiskākās pārbaudes grāmatvedības kvalitātei un mierīgākam mēneša noslēgumam.
+            - link "Lasīt vairāk" [ref=e207] [cursor=pointer]:
+              - /url: "#contacts"
+        - article [ref=e208]:
+          - generic [ref=e209]:
+            - generic [ref=e210]: 14.11.2025
+            - heading "Kā sakārtot dokumentu plūsmu mazā uzņēmumā" [level=3] [ref=e211]
+            - paragraph [ref=e212]: Daži praktiski principi, kas ievieš kārtību ikdienas grāmatvedībā un atvieglo sadarbību.
+            - link "Lasīt vairāk" [ref=e213] [cursor=pointer]:
+              - /url: "#contacts"
+        - article [ref=e214]:
+          - generic [ref=e215]:
+            - generic [ref=e216]: 22.10.2025
+            - heading "Kad ir laiks mainīt grāmatvedības procesu" [level=3] [ref=e217]
+            - paragraph [ref=e218]: Pazīmes, kas rāda, ka uzņēmums ir izaudzis no improvizācijas un vajadzīga strukturētāka pieeja.
+            - link "Lasīt vairāk" [ref=e219] [cursor=pointer]:
+              - /url: "#contacts"
+    - generic [ref=e220]:
+      - generic [ref=e221]:
+        - generic [ref=e222]: Kontakti
+        - heading "Oficiāla saziņa un skaidra pieejamība" [level=2] [ref=e223]
+      - article [ref=e224]:
+        - generic [ref=e225]:
+          - generic [ref=e226]:
+            - heading "SIA E&I FinSmart" [level=3] [ref=e227]
+            - paragraph [ref=e228]: Reģ. Nr. 40203668380
+            - paragraph [ref=e229]: Robežu iela 5–21, Ulbroka, Stopiņu pag., Ropažu nov., LV–2130
+          - generic [ref=e230]:
+            - heading "Saziņa" [level=4] [ref=e231]
+            - paragraph [ref=e232]: Evija – 26358426
+            - paragraph [ref=e233]: Ingūna – 29423614
+            - paragraph [ref=e234]:
+              - link "info@finsmart.lv" [ref=e235] [cursor=pointer]:
+                - /url: mailto:info@finsmart.lv
+          - generic [ref=e236]:
+            - heading "Darba laiks" [level=4] [ref=e237]
+            - paragraph [ref=e238]: Pirmdiena–Piektdiena
+            - paragraph [ref=e239]: 09:00–18:00
+  - contentinfo [ref=e240]:
+    - paragraph [ref=e241]: © 2025 SIA E&I FinSmart
+    - paragraph [ref=e242]: Visas tiesības aizsargātas
+    - paragraph [ref=e243]: Privātuma politika | Sīkdatņu paziņojums

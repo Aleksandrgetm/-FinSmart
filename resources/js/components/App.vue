@@ -8,6 +8,33 @@ const expertTwoImage = '/images/1-person.jpg'
 const pricingImage = '/images/cenas.jpg'
 
 const menuOpen = ref(false)
+const props = defineProps({
+  auth: {
+    type: Object,
+    default: () => ({ isAuthenticated: false, user: null }),
+  },
+  routes: {
+    type: Object,
+    default: () => ({}),
+  },
+})
+
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
+
+async function logout() {
+  if (!props.routes.logout) return
+
+  await fetch(props.routes.logout, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      Accept: 'application/json',
+      'X-CSRF-TOKEN': csrfToken,
+    },
+  })
+
+  window.location.href = props.routes.home ?? '/'
+}
 
 const menu = [
   { label: 'Sākums', href: '#home' },
@@ -185,6 +212,14 @@ const newsPosts = [
           </nav>
 
           <div class="topbar__actions">
+            <template v-if="props.auth?.isAuthenticated">
+              <a :href="props.routes.dashboard" class="menu__link topbar__link d-none d-lg-inline-flex">
+                <span>Admin</span>
+              </a>
+              <button class="topbar__logout d-none d-lg-inline-flex" type="button" @click="logout">
+                Logout
+              </button>
+            </template>
             <button
               class="mobile-toggle d-lg-none"
               type="button"
@@ -205,6 +240,22 @@ const newsPosts = [
           >
             {{ item.label }}
           </a>
+          <a
+            v-if="props.auth?.isAuthenticated"
+            :href="props.routes.dashboard"
+            class="mobile-menu__link"
+            @click="menuOpen = false"
+          >
+            Admin
+          </a>
+          <button
+            v-if="props.auth?.isAuthenticated"
+            type="button"
+            class="mobile-menu__link mobile-menu__button"
+            @click="logout"
+          >
+            Logout
+          </button>
         </div>
       </header>
 
@@ -579,6 +630,33 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   justify-content: flex-end;
   min-height: 72px;
   min-width: 280px;
+  gap: 10px;
+}
+
+.topbar__link {
+  padding-inline: 10px;
+}
+
+.topbar__logout,
+.mobile-menu__button {
+  border: 0;
+  background: transparent;
+  color: rgba(247, 247, 243, 0.82);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  text-align: left;
+}
+
+.topbar__logout {
+  min-height: 44px;
+  padding: 12px 10px;
+}
+
+.mobile-menu__button {
+  padding: 12px 10px;
 }
 
 .btn {
