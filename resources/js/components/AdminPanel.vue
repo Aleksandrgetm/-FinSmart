@@ -1,5 +1,8 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { EditorContent, useEditor } from '@tiptap/vue-3'
+import StarterKit from '@tiptap/starter-kit'
+import Placeholder from '@tiptap/extension-placeholder'
 
 const props = defineProps({
   auth: {
@@ -23,6 +26,7 @@ const photos = ref([])
 const blogImageFile = ref(null)
 const photoFile = ref(null)
 const errorMessage = ref('')
+const successMessage = ref('')
 
 const loading = reactive({
   blogs: false,
@@ -47,6 +51,125 @@ const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribut
 const isEditingBlog = computed(() => blogForm.id !== null)
 const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp']
 const localPhpUploadLimit = 2 * 1024 * 1024
+const editorActions = [
+  { key: 'bold', label: 'Bold' },
+  { key: 'italic', label: 'Italic' },
+  { key: 'heading', label: 'Heading' },
+  { key: 'bulletList', label: 'Bullet list' },
+  { key: 'orderedList', label: 'Numbered list' },
+  { key: 'clear', label: 'Clear formatting' },
+]
+const latestBlogDate = computed(() => {
+  const latest = blogPosts.value.find((post) => post.published_at)
+  return latest ? formatDate(latest.published_at) : 'Nav ierakstu'
+})
+
+const summaryCards = computed(() => [
+  { label: 'Ieraksti', value: blogPosts.value.length, helper: 'Publicētie bloga raksti' },
+  { label: 'Attēli', value: photos.value.length, helper: 'Augšupielādētie faili' },
+  { label: 'Pēdējās izmaiņas', value: latestBlogDate.value, helper: 'Jaunākais publicētais raksts' },
+])
+
+function clearMessages() {
+  errorMessage.value = ''
+  successMessage.value = ''
+}
+
+function stripUnsafeHtml(value = '') {
+  return String(value)
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/\son\w+="[^"]*"/gi, '')
+    .replace(/\son\w+='[^']*'/gi, '')
+}
+
+function htmlToText(value = '') {
+  const element = document.createElement('div')
+  element.innerHTML = stripUnsafeHtml(value)
+  return element.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+}
+
+function editorHtml(editor) {
+  return stripUnsafeHtml(editor?.getHTML() ?? '')
+}
+
+function plainOrHtmlText(value = '') {
+  return value.includes('<') ? htmlToText(value) : value
+}
+
+function makeEditor({ content = '', placeholder = '', onUpdate, compact = false, large = false }) {
+  return useEditor({
+    content,
+    extensions: [
+      StarterKit,
+      Placeholder.configure({ placeholder }),
+    ],
+    editorProps: {
+      attributes: {
+        class: [
+          'admin-rich-editor__content',
+          compact ? 'admin-rich-editor__content--compact' : '',
+          large ? 'admin-rich-editor__content--large' : '',
+        ].filter(Boolean).join(' '),
+      },
+    },
+    onUpdate,
+  })
+}
+
+const titleEditor = makeEditor({
+  placeholder: 'Ievadiet raksta virsrakstu',
+  compact: true,
+  onUpdate: ({ editor }) => {
+    blogForm.title = editor.getText().replace(/\s+/g, ' ').trim()
+  },
+})
+
+const excerptEditor = makeEditor({
+  placeholder: 'Īss raksta ievads',
+  onUpdate: ({ editor }) => {
+    blogForm.excerpt = editorHtml(editor)
+  },
+})
+
+const contentEditor = makeEditor({
+  placeholder: 'Ievadiet pilnu raksta saturu',
+  large: true,
+  onUpdate: ({ editor }) => {
+    blogForm.content = editorHtml(editor)
+  },
+})
+
+function setEditorContent(editor, content = '') {
+  editor?.commands.setContent(stripUnsafeHtml(content || ''), false)
+}
+
+function syncEditorsFromForm() {
+  setEditorContent(titleEditor.value, blogForm.title ? `<p>${blogForm.title}</p>` : '')
+  setEditorContent(excerptEditor.value, blogForm.excerpt)
+  setEditorContent(contentEditor.value, blogForm.content)
+}
+
+function runEditorAction(editor, action) {
+  if (!editor) return
+
+  const chain = editor.chain().focus()
+
+  if (action === 'bold') chain.toggleBold().run()
+  if (action === 'italic') chain.toggleItalic().run()
+  if (action === 'heading') chain.toggleHeading({ level: 2 }).run()
+  if (action === 'bulletList') chain.toggleBulletList().run()
+  if (action === 'orderedList') chain.toggleOrderedList().run()
+  if (action === 'clear') chain.clearNodes().unsetAllMarks().run()
+}
+
+function isEditorActionActive(editor, action) {
+  if (!editor) return false
+  if (action === 'heading') return editor.isActive('heading', { level: 2 })
+  if (action === 'bulletList') return editor.isActive('bulletList')
+  if (action === 'orderedList') return editor.isActive('orderedList')
+  if (['bold', 'italic'].includes(action)) return editor.isActive(action)
+  return false
+}
 
 async function apiFetch(url, options = {}) {
   const config = {
@@ -64,8 +187,6 @@ async function apiFetch(url, options = {}) {
   const contentType = response.headers.get('content-type') ?? ''
   const isJson = contentType.includes('application/json')
   const text = await response.text()
-  console.log('RAW SERVER RESPONSE:', text)
-  window.__LAST_ADMIN_BLOG_RAW_RESPONSE__ = text
   let data = null
 
   if (isJson && text) {
@@ -104,7 +225,6 @@ async function apiFetch(url, options = {}) {
       console.log(data.errors)
     }
 
-    console.log('Laravel validation response:', data)
     window.__LAST_ADMIN_BLOG_ERROR__ = data
 
     const validationMessage = data.errors
@@ -151,6 +271,7 @@ function resetBlogForm() {
     image_url: '',
   })
   blogImageFile.value = null
+  syncEditorsFromForm()
 }
 
 function fillBlogForm(post) {
@@ -163,13 +284,14 @@ function fillBlogForm(post) {
     image_url: post.image_url ?? '',
   })
   blogImageFile.value = null
+  syncEditorsFromForm()
   activeTab.value = 'blogs'
 }
 
 function validateBlogForm() {
   const title = blogForm.title.trim()
-  const excerpt = blogForm.excerpt.trim()
-  const content = blogForm.content.trim()
+  const excerpt = htmlToText(blogForm.excerpt)
+  const content = htmlToText(blogForm.content)
 
   if (!title) return 'Lūdzu, ievadiet virsrakstu.'
   if (title.length > 255) return 'Virsraksts nedrīkst pārsniegt 255 rakstzīmes.'
@@ -210,9 +332,13 @@ async function loadPhotos() {
 
 async function submitBlog() {
   saving.blog = true
-  errorMessage.value = ''
+  clearMessages()
 
   try {
+    blogForm.title = titleEditor.value?.getText().replace(/\s+/g, ' ').trim() ?? blogForm.title
+    blogForm.excerpt = editorHtml(excerptEditor.value)
+    blogForm.content = editorHtml(contentEditor.value)
+
     const clientError = validateBlogForm()
 
     if (clientError) {
@@ -248,6 +374,7 @@ async function submitBlog() {
 
     resetBlogForm()
     await loadBlogs()
+    successMessage.value = 'Izmaiņas saglabātas.'
   } catch (error) {
     console.log(error.response?.data)
     errorMessage.value = error.message || 'Neizdevās saglabāt izmaiņas.'
@@ -261,15 +388,17 @@ async function deleteBlog(id) {
     return
   }
 
+  clearMessages()
   await apiFetch(`${props.routes.adminBlogPosts}/${id}`, { method: 'DELETE' })
   await loadBlogs()
+  successMessage.value = 'Izmaiņas saglabātas.'
 }
 
 async function uploadPhoto() {
   if (!photoFile.value) return
 
   saving.photo = true
-  errorMessage.value = ''
+  clearMessages()
 
   try {
     const formData = new FormData()
@@ -282,24 +411,34 @@ async function uploadPhoto() {
 
     photoFile.value = null
     await loadPhotos()
+    successMessage.value = 'Izmaiņas saglabātas.'
   } catch (error) {
-    errorMessage.value = error.message
+    errorMessage.value = error.message || 'Neizdevās saglabāt izmaiņas.'
   } finally {
     saving.photo = false
   }
 }
 
 async function deletePhoto(path) {
+  clearMessages()
   await apiFetch(props.routes.adminPhotos, {
     method: 'DELETE',
     body: JSON.stringify({ path }),
   })
 
   await loadPhotos()
+  successMessage.value = 'Izmaiņas saglabātas.'
 }
 
 onMounted(async () => {
+  syncEditorsFromForm()
   await Promise.all([loadBlogs(), loadPhotos()])
+})
+
+onBeforeUnmount(() => {
+  titleEditor.value?.destroy()
+  excerptEditor.value?.destroy()
+  contentEditor.value?.destroy()
 })
 </script>
 
@@ -308,8 +447,8 @@ onMounted(async () => {
     <div class="admin-shell">
       <header class="admin-topbar">
         <div class="admin-topbar__inner">
-          <div>
-            <p class="admin-topbar__eyebrow">FinSmart administrācija</p>
+          <div class="admin-topbar__copy">
+            <p class="admin-topbar__eyebrow">FINSMART ADMINISTRĀCIJA</p>
             <h1>Klienta panelis</h1>
             <p class="admin-topbar__meta">{{ auth.user?.name }} · {{ auth.user?.email }}</p>
           </div>
@@ -325,19 +464,32 @@ onMounted(async () => {
       </header>
 
       <main class="admin-main">
-        <nav class="admin-tabs" aria-label="Administrācijas sadaļas">
-          <button
-            v-for="tab in tabs"
-            :key="tab.key"
-            type="button"
-            :class="['admin-tab', { 'admin-tab--active': activeTab === tab.key }]"
-            @click="activeTab = tab.key"
-          >
-            {{ tab.label }}
-          </button>
-        </nav>
+        <section class="admin-dashboard">
+          <div class="admin-dashboard__nav">
+            <nav class="admin-tabs" aria-label="Administrācijas sadaļas">
+              <button
+                v-for="tab in tabs"
+                :key="tab.key"
+                type="button"
+                :class="['admin-tab', { 'admin-tab--active': activeTab === tab.key }]"
+                @click="activeTab = tab.key"
+              >
+                {{ tab.label }}
+              </button>
+            </nav>
+          </div>
 
-        <p v-if="errorMessage" class="admin-error">{{ errorMessage }}</p>
+          <div class="admin-summary">
+            <article v-for="card in summaryCards" :key="card.label" class="admin-summary-card">
+              <span>{{ card.label }}</span>
+              <strong>{{ card.value }}</strong>
+              <small>{{ card.helper }}</small>
+            </article>
+          </div>
+        </section>
+
+        <p v-if="successMessage" class="admin-alert admin-alert--success">{{ successMessage }}</p>
+        <p v-if="errorMessage" class="admin-alert admin-alert--error">{{ errorMessage }}</p>
 
         <section v-show="activeTab === 'blogs'" class="admin-section">
           <div class="admin-grid">
@@ -345,33 +497,79 @@ onMounted(async () => {
               <div class="admin-panel__header">
                 <p class="admin-panel__eyebrow">Aktualitātes</p>
                 <h2>{{ isEditingBlog ? 'Rediģēt ierakstu' : 'Jauns ieraksts' }}</h2>
+                <p>Izveidojiet vai atjauniniet rakstu, kas būs redzams mājaslapas aktualitāšu sadaļā.</p>
               </div>
 
               <form class="admin-form" @submit.prevent="submitBlog">
                 <label class="admin-field">
                   <span>Virsraksts</span>
-                  <input v-model="blogForm.title" type="text" required maxlength="255">
+                  <div class="admin-rich-editor admin-rich-editor--compact">
+                    <div class="admin-rich-editor__toolbar" aria-label="Virsraksta formatēšana">
+                      <button
+                        v-for="action in editorActions"
+                        :key="`title-${action.key}`"
+                        type="button"
+                        :class="['admin-editor-btn', { 'admin-editor-btn--active': isEditorActionActive(titleEditor, action.key) }]"
+                        @click="runEditorAction(titleEditor, action.key)"
+                      >
+                        {{ action.label }}
+                      </button>
+                    </div>
+                    <EditorContent :editor="titleEditor" />
+                  </div>
                   <small>{{ blogForm.title.length }}/255</small>
                 </label>
 
                 <label class="admin-field">
                   <span>Ievads</span>
-                  <textarea v-model="blogForm.excerpt" rows="3" required maxlength="500" />
-                  <small>{{ blogForm.excerpt.length }}/500</small>
+                  <div class="admin-rich-editor">
+                    <div class="admin-rich-editor__toolbar" aria-label="Ievada formatēšana">
+                      <button
+                        v-for="action in editorActions"
+                        :key="`excerpt-${action.key}`"
+                        type="button"
+                        :class="['admin-editor-btn', { 'admin-editor-btn--active': isEditorActionActive(excerptEditor, action.key) }]"
+                        @click="runEditorAction(excerptEditor, action.key)"
+                      >
+                        {{ action.label }}
+                      </button>
+                    </div>
+                    <EditorContent :editor="excerptEditor" />
+                  </div>
+                  <small>{{ htmlToText(blogForm.excerpt).length }}/500</small>
                 </label>
 
                 <label class="admin-field">
                   <span>Saturs</span>
-                  <textarea v-model="blogForm.content" rows="8" required />
+                  <div class="admin-rich-editor admin-rich-editor--large">
+                    <div class="admin-rich-editor__toolbar" aria-label="Satura formatēšana">
+                      <button
+                        v-for="action in editorActions"
+                        :key="`content-${action.key}`"
+                        type="button"
+                        :class="['admin-editor-btn', { 'admin-editor-btn--active': isEditorActionActive(contentEditor, action.key) }]"
+                        @click="runEditorAction(contentEditor, action.key)"
+                      >
+                        {{ action.label }}
+                      </button>
+                    </div>
+                    <EditorContent :editor="contentEditor" />
+                  </div>
                 </label>
 
                 <label class="admin-field">
                   <span>Attēls</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    @change="blogImageFile = $event.target.files?.[0] ?? null"
-                  >
+                  <span class="admin-file-control">
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      @change="blogImageFile = $event.target.files?.[0] ?? null"
+                    >
+                    <span class="admin-file-control__button">Augšupielādēt attēlu</span>
+                    <span class="admin-file-control__name">
+                      {{ blogImageFile ? blogImageFile.name : 'Nav izvēlēts fails' }}
+                    </span>
+                  </span>
                   <small>JPG, JPEG, PNG vai WEBP. Lokāli līdz 2 MB.</small>
                 </label>
 
@@ -379,7 +577,12 @@ onMounted(async () => {
 
                 <label class="admin-field">
                   <span>Datums</span>
-                  <input v-model="blogForm.published_at" type="date" required>
+                  <input
+                    v-model="blogForm.published_at"
+                    type="date"
+                    required
+                    placeholder="Izvēlieties publicēšanas datumu"
+                  >
                 </label>
 
                 <div class="admin-form__actions">
@@ -396,21 +599,27 @@ onMounted(async () => {
                 <div>
                   <p class="admin-panel__eyebrow">Publicētie ieraksti</p>
                   <h2>Blogs</h2>
+                  <p>Pārskatiet publicētos rakstus un ātri veiciet izmaiņas.</p>
                 </div>
                 <span>{{ blogPosts.length }} ieraksti</span>
               </div>
 
-              <div v-if="loading.blogs" class="admin-empty">Ielādē ierakstus...</div>
-              <div v-else-if="blogPosts.length === 0" class="admin-empty">Nav pievienotu ierakstu.</div>
+              <div v-if="loading.blogs" class="admin-empty">
+                <strong>Ielādē ierakstus...</strong>
+              </div>
+              <div v-else-if="blogPosts.length === 0" class="admin-empty">
+                <strong>Nav pievienotu ierakstu.</strong>
+                <span>Kad publicēsiet pirmo rakstu, tas parādīsies šeit.</span>
+              </div>
               <div v-else class="admin-list">
                 <article v-for="post in blogPosts" :key="post.id" class="admin-item">
-                  <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="admin-item__thumb">
+                  <img v-if="post.image_url" :src="post.image_url" :alt="plainOrHtmlText(post.title)" class="admin-item__thumb">
                   <div v-else class="admin-item__thumb admin-item__thumb--empty">Attēls</div>
 
                   <div class="admin-item__body">
                     <p class="admin-item__meta">{{ formatDate(post.published_at) }}</p>
-                    <h3>{{ post.title }}</h3>
-                    <p>{{ post.excerpt }}</p>
+                    <h3>{{ plainOrHtmlText(post.title) }}</h3>
+                    <p>{{ plainOrHtmlText(post.excerpt) }}</p>
                   </div>
 
                   <div class="admin-item__actions">
@@ -429,16 +638,19 @@ onMounted(async () => {
               <div class="admin-panel__header">
                 <p class="admin-panel__eyebrow">Attēlu bibliotēka</p>
                 <h2>Pievienot attēlu</h2>
+                <p>Augšupielādējiet attēlus, ko vēlāk varēs izmantot mājaslapas saturā.</p>
               </div>
 
               <div class="admin-form">
-                <label class="admin-field">
-                  <span>Attēls no datora</span>
+                <label class="admin-upload-zone">
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
                     @change="photoFile = $event.target.files?.[0] ?? null"
                   >
+                  <span class="admin-upload-zone__icon">+</span>
+                  <strong>Augšupielādēt attēlu</strong>
+                  <small>{{ photoFile ? photoFile.name : 'JPG, JPEG, PNG vai WEBP līdz 4 MB.' }}</small>
                 </label>
 
                 <div class="admin-form__actions">
@@ -454,17 +666,22 @@ onMounted(async () => {
                 <div>
                   <p class="admin-panel__eyebrow">Augšupielādētie faili</p>
                   <h2>Attēli</h2>
+                  <p>Visi klienta panelī pievienotie attēli vienā vietā.</p>
                 </div>
                 <span>{{ photos.length }} faili</span>
               </div>
 
               <div v-if="loading.photos" class="admin-empty">Ielādē attēlus...</div>
-              <div v-else-if="photos.length === 0" class="admin-empty">Nav pievienotu attēlu.</div>
+              <div v-else-if="photos.length === 0" class="admin-empty">
+                <strong>Nav pievienotu attēlu.</strong>
+                <span>Augšupielādējiet pirmo attēlu, lai tas parādītos bibliotēkā.</span>
+              </div>
               <div v-else class="admin-photo-grid">
                 <article v-for="photo in photos" :key="photo.path" class="admin-photo-card">
                   <img :src="photo.url" :alt="photo.name">
                   <div class="admin-photo-card__body">
                     <p>{{ photo.name }}</p>
+                    <small>Datums nav pieejams</small>
                     <button type="button" class="admin-text-btn admin-text-btn--danger" @click="deletePhoto(photo.path)">Dzēst</button>
                   </div>
                 </article>
@@ -481,8 +698,9 @@ onMounted(async () => {
 .admin-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.14), transparent 24%),
-    linear-gradient(180deg, #0b271f 0%, #103225 100%);
+    radial-gradient(circle at 10% -8%, rgba(212, 175, 55, 0.16), transparent 28%),
+    radial-gradient(circle at 92% 8%, rgba(32, 216, 102, 0.1), transparent 28%),
+    linear-gradient(180deg, #08231b 0%, #0c2c22 46%, #103225 100%);
   color: #f7f7f3;
   font-family: "Plus Jakarta Sans", sans-serif;
 }
@@ -493,7 +711,7 @@ onMounted(async () => {
   z-index: 20;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
-  background: rgba(8, 40, 31, 0.86);
+  background: rgba(6, 31, 24, 0.82);
 }
 
 .admin-topbar__inner,
@@ -505,11 +723,16 @@ onMounted(async () => {
 }
 
 .admin-topbar__inner {
-  min-height: 104px;
+  min-height: 116px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+}
+
+.admin-topbar__copy {
+  display: grid;
+  gap: 8px;
 }
 
 .admin-topbar__eyebrow,
@@ -531,7 +754,8 @@ onMounted(async () => {
 }
 
 .admin-topbar h1 {
-  font-size: 2rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.98;
 }
 
 .admin-topbar__meta {
@@ -567,8 +791,9 @@ onMounted(async () => {
   border-radius: 999px;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.07);
   color: #ffffff;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 
 .admin-logout,
@@ -578,19 +803,43 @@ onMounted(async () => {
   font-weight: 700;
 }
 
+.admin-btn:hover,
+.admin-link:hover,
+.admin-logout:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.admin-btn--primary:hover,
+.admin-logout:hover {
+  background: linear-gradient(180deg, #38a47f, #2f7a66);
+}
+
 .admin-main {
-  padding-top: 34px;
+  padding-top: 30px;
   padding-bottom: 64px;
+}
+
+.admin-dashboard {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.admin-dashboard__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .admin-tabs {
   display: inline-flex;
   gap: 8px;
-  margin-bottom: 28px;
   padding: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.075);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .admin-tab {
@@ -602,26 +851,84 @@ onMounted(async () => {
   background: transparent;
   color: rgba(255, 255, 255, 0.75);
   font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.admin-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
 .admin-tab--active {
-  background: #ffffff;
-  color: #103225;
+  background: linear-gradient(180deg, #ffffff, #e8f7ef);
+  color: #08231b;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
-.admin-error {
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-summary-card {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+}
+
+.admin-summary-card span,
+.admin-summary-card small {
+  display: block;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.admin-summary-card span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-summary-card strong {
+  display: block;
+  margin: 8px 0 4px;
+  color: #ffffff;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.1;
+}
+
+.admin-summary-card small {
+  line-height: 1.45;
+}
+
+.admin-alert {
   margin: 0 0 24px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(130, 24, 24, 0.24);
-  color: #ffdede;
+  padding: 15px 18px;
+  border-radius: 18px;
   white-space: pre-wrap;
+  border: 1px solid transparent;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+}
+
+.admin-alert--success {
+  background: rgba(32, 216, 102, 0.14);
+  border-color: rgba(32, 216, 102, 0.24);
+  color: #dfffea;
+}
+
+.admin-alert--error {
+  background: rgba(130, 24, 24, 0.24);
+  border-color: rgba(255, 190, 190, 0.14);
+  color: #ffdede;
 }
 
 .admin-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
 }
 
@@ -630,15 +937,17 @@ onMounted(async () => {
 }
 
 .admin-panel {
-  padding: 28px;
-  border-radius: 24px;
-  background: #0f4a38;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+  padding: 30px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(18, 83, 63, 0.94), rgba(12, 60, 45, 0.92)),
+    #0f4a38;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.2);
 }
 
 .admin-panel__header {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .admin-panel__header--row {
@@ -649,13 +958,26 @@ onMounted(async () => {
 }
 
 .admin-panel__header--row > span {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.68);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.admin-panel__header p:not(.admin-panel__eyebrow) {
+  margin: 10px 0 0;
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.55;
 }
 
 .admin-form,
 .admin-list {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .admin-field {
@@ -678,17 +1000,184 @@ onMounted(async () => {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
-  padding: 14px 15px;
+  padding: 14px 16px;
   font: inherit;
   outline: none;
+  cursor: text;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
 .admin-field input:focus,
 .admin-field textarea:focus {
   border-color: #20d866;
-  box-shadow: 0 0 0 2px rgba(32, 216, 102, 0.08);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 3px rgba(32, 216, 102, 0.12);
+}
+
+.admin-field input::placeholder,
+.admin-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.admin-field input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.admin-field__textarea--content {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.admin-rich-editor {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.admin-rich-editor:focus-within {
+  border-color: #20d866;
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 3px rgba(32, 216, 102, 0.12);
+}
+
+.admin-rich-editor__toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(4, 32, 24, 0.28);
+}
+
+.admin-editor-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.76);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.admin-editor-btn:hover,
+.admin-editor-btn--active {
+  transform: translateY(-1px);
+  border-color: rgba(32, 216, 102, 0.34);
+  background: rgba(32, 216, 102, 0.16);
+  color: #ffffff;
+}
+
+:deep(.admin-rich-editor__content) {
+  min-height: 126px;
+  padding: 14px 16px;
+  color: #ffffff;
+  cursor: text;
+  line-height: 1.7;
+  outline: none;
+}
+
+:deep(.admin-rich-editor__content--compact) {
+  min-height: 58px;
+  max-height: 96px;
+  overflow-y: auto;
+  line-height: 1.35;
+}
+
+:deep(.admin-rich-editor__content--large) {
+  min-height: 260px;
+}
+
+:deep(.admin-rich-editor__content p) {
+  margin: 0 0 0.72em;
+}
+
+:deep(.admin-rich-editor__content p:last-child) {
+  margin-bottom: 0;
+}
+
+:deep(.admin-rich-editor__content h2) {
+  margin: 0 0 0.65em;
+  color: #ffffff;
+  font-size: 1.18rem;
+  line-height: 1.3;
+}
+
+:deep(.admin-rich-editor__content ul),
+:deep(.admin-rich-editor__content ol) {
+  margin: 0.35em 0 0.75em;
+  padding-left: 1.25rem;
+}
+
+:deep(.admin-rich-editor__content .is-editor-empty:first-child::before) {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: rgba(255, 255, 255, 0.52);
+  pointer-events: none;
+}
+
+.admin-file-control {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.admin-file-control:focus-within,
+.admin-file-control:hover {
+  border-color: #20d866;
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 3px rgba(32, 216, 102, 0.12);
+}
+
+.admin-file-control input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin-file-control__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #20d866;
+  color: #062e23;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.admin-file-control__name {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .admin-preview {
@@ -699,25 +1188,107 @@ onMounted(async () => {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.admin-upload-zone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 210px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(32, 216, 102, 0.12), transparent 52%),
+    rgba(255, 255, 255, 0.045);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.admin-upload-zone:hover,
+.admin-upload-zone:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(32, 216, 102, 0.52);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(32, 216, 102, 0.18), transparent 52%),
+    rgba(255, 255, 255, 0.06);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+}
+
+.admin-upload-zone input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin-upload-zone__icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: #20d866;
+  color: #062e23;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.admin-upload-zone strong {
+  color: #ffffff;
+  font-size: 1.08rem;
+}
+
+.admin-upload-zone small {
+  max-width: 320px;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.45;
+}
+
 .admin-empty {
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
   color: rgba(247, 247, 243, 0.72);
+}
+
+.admin-empty strong {
+  color: #ffffff;
+}
+
+.admin-empty span {
+  line-height: 1.6;
 }
 
 .admin-item {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto;
-  gap: 16px;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 22px;
   align-items: center;
-  padding: 16px;
-  border-radius: 18px;
+  padding: 22px;
+  border-radius: 22px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.admin-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(32, 216, 102, 0.22);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .admin-item__thumb {
-  width: 96px;
-  height: 72px;
-  border-radius: 12px;
+  width: 120px;
+  height: 90px;
+  border-radius: 14px;
   object-fit: cover;
   background: rgba(255, 255, 255, 0.08);
 }
@@ -735,13 +1306,15 @@ onMounted(async () => {
 }
 
 .admin-item h3 {
-  margin: 5px 0 7px;
-  font-size: 1.05rem;
+  margin: 7px 0 8px;
+  color: #ffffff;
+  font-size: 1.12rem;
+  line-height: 1.32;
 }
 
 .admin-item__body p:not(.admin-item__meta) {
   color: rgba(247, 247, 243, 0.72);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .admin-item__actions {
@@ -757,6 +1330,13 @@ onMounted(async () => {
   color: #20d866;
   padding: 0;
   font-weight: 700;
+  text-align: right;
+  text-decoration: none;
+}
+
+.admin-text-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .admin-text-btn--danger {
@@ -765,15 +1345,22 @@ onMounted(async () => {
 
 .admin-photo-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .admin-photo-card {
   overflow: hidden;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.admin-photo-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(32, 216, 102, 0.22);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .admin-photo-card img {
@@ -785,19 +1372,25 @@ onMounted(async () => {
 
 .admin-photo-card__body {
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: 9px;
+  padding: 16px;
 }
 
 .admin-photo-card__body p {
   margin: 0;
   color: rgba(255, 255, 255, 0.82);
+  font-weight: 700;
   word-break: break-word;
+}
+
+.admin-photo-card__body small {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 @media (max-width: 959px) {
   .admin-grid,
-  .admin-photo-grid {
+  .admin-photo-grid,
+  .admin-summary {
     grid-template-columns: 1fr;
   }
 
@@ -809,19 +1402,31 @@ onMounted(async () => {
     padding-bottom: 22px;
   }
 
+  .admin-topbar__actions {
+    width: 100%;
+  }
+
+  .admin-topbar__actions .admin-link,
+  .admin-topbar__actions form,
+  .admin-topbar__actions .admin-logout {
+    width: 100%;
+  }
+
   .admin-item {
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .admin-item__thumb {
-    width: 76px;
-    height: 64px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .admin-item__actions {
-    grid-column: 1 / -1;
     flex-direction: row;
     justify-content: flex-start;
+    align-items: center;
   }
 }
 
@@ -832,13 +1437,48 @@ onMounted(async () => {
     padding-right: 16px;
   }
 
+  .admin-dashboard {
+    gap: 16px;
+  }
+
   .admin-tabs,
   .admin-tab {
     width: 100%;
   }
 
+  .admin-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
   .admin-panel {
     padding: 20px;
+    border-radius: 22px;
+  }
+
+  .admin-file-control {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-file-control__button {
+    width: 100%;
+  }
+
+  .admin-form__actions,
+  .admin-btn {
+    width: 100%;
+  }
+
+  .admin-panel__header--row {
+    display: grid;
+  }
+
+  .admin-panel__header--row > span {
+    justify-self: start;
+  }
+
+  .admin-upload-zone {
+    min-height: 180px;
   }
 }
 </style>

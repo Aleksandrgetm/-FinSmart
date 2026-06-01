@@ -36,6 +36,12 @@ function blogImageUrl(post) {
   return post.image ? `/storage/${post.image}` : post.image_url
 }
 
+function stripHtml(value = '') {
+  const element = document.createElement('div')
+  element.innerHTML = String(value).replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+  return element.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+}
+
 async function loadBlogPosts() {
   if (!props.routes.publicBlogPosts) return
 
@@ -476,12 +482,12 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
               class="card news-card"
             >
               <div v-if="blogImageUrl(post)" class="news-card__image">
-                <img :src="blogImageUrl(post)" :alt="post.title">
+                <img :src="blogImageUrl(post)" :alt="stripHtml(post.title)">
               </div>
               <div class="news-card__body">
                 <div class="news-card__date">{{ formatBlogDate(post.published_at) }}</div>
-                <h3>{{ post.title }}</h3>
-                <p>{{ post.excerpt }}</p>
+                <h3>{{ stripHtml(post.title) }}</h3>
+                <p>{{ stripHtml(post.excerpt) }}</p>
                 <a :href="`/aktualitates/${post.slug}`" class="news-card__link">Lasīt vairāk</a>
               </div>
             </article>

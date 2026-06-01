@@ -31,6 +31,19 @@ function blogImageUrl(postData) {
   return postData.image ? `/storage/${postData.image}` : postData.image_url
 }
 
+function stripHtml(value = '') {
+  const element = document.createElement('div')
+  element.innerHTML = sanitizeHtml(value)
+  return element.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+}
+
+function sanitizeHtml(value = '') {
+  return String(value)
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/\son\w+="[^"]*"/gi, '')
+    .replace(/\son\w+='[^']*'/gi, '')
+}
+
 async function loadPost() {
   loading.value = true
   errorMessage.value = ''
@@ -71,15 +84,11 @@ onMounted(loadPost)
         <div v-else-if="errorMessage" class="blog-status">{{ errorMessage }}</div>
 
         <article v-else-if="post" class="blog-article">
-          <img v-if="blogImageUrl(post)" :src="blogImageUrl(post)" :alt="post.title" class="blog-article__image">
+          <img v-if="blogImageUrl(post)" :src="blogImageUrl(post)" :alt="stripHtml(post.title)" class="blog-article__image">
           <p class="blog-article__date">{{ formatDate(post.published_at) }}</p>
-          <h1>{{ post.title }}</h1>
-          <p class="blog-article__excerpt">{{ post.excerpt }}</p>
-          <div class="blog-article__content">
-            <p v-for="paragraph in post.content.split('\n').filter(Boolean)" :key="paragraph">
-              {{ paragraph }}
-            </p>
-          </div>
+          <h1>{{ stripHtml(post.title) }}</h1>
+          <p class="blog-article__excerpt">{{ stripHtml(post.excerpt) }}</p>
+          <div class="blog-article__content" v-html="sanitizeHtml(post.content)" />
           <a :href="`${routes.home ?? '/'}#news`" class="blog-article__back">Atpakaļ uz aktualitātēm</a>
         </article>
       </main>
@@ -187,6 +196,25 @@ onMounted(loadPost)
 
 .blog-article__content p {
   margin: 0;
+}
+
+.blog-article__content :deep(h2) {
+  margin: 12px 0 4px;
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.blog-article__content :deep(ul),
+.blog-article__content :deep(ol) {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.blog-article__content :deep(strong) {
+  color: #ffffff;
 }
 
 .blog-article__back {
