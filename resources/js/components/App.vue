@@ -1017,6 +1017,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms ease;
 }
 
 .specialists-grid {
@@ -1648,6 +1649,12 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   background: linear-gradient(180deg, rgba(18, 60, 52, 0.82), rgba(14, 49, 40, 0.9));
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
   animation: fade-up 720ms ease both;
+  transform: translateY(0);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms ease,
+    border-color 420ms ease,
+    background 420ms ease;
 }
 
 .news-card__image {
@@ -1701,7 +1708,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   color: #d4af37;
   text-decoration: none;
   font-weight: 700;
-  transition: color 180ms ease;
+  transition: color 260ms ease, transform 260ms ease;
 }
 
 .news-card__link::after {
@@ -1714,16 +1721,24 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 180ms ease;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .news-card:hover {
+  transform: translateY(-8px);
   border-color: rgba(212, 175, 55, 0.32);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.18);
+  background: linear-gradient(180deg, rgba(20, 70, 58, 0.92), rgba(13, 55, 43, 0.96));
+  box-shadow: 0 34px 78px rgba(0, 0, 0, 0.24);
+}
+
+.news-card:hover .news-card__image img {
+  transform: scale(1.055);
+  filter: saturate(1.06) contrast(1.02);
 }
 
 .news-card:hover .news-card__link {
   color: #20d866;
+  transform: translateX(3px);
 }
 
 .news-card:hover .news-card__link::after {
@@ -1739,6 +1754,21 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card,
+  .news-card__image img,
+  .news-card__link,
+  .news-card__link::after {
+    transition: none;
+  }
+
+  .news-card:hover,
+  .news-card:hover .news-card__image img,
+  .news-card:hover .news-card__link {
+    transform: none;
   }
 }
 
