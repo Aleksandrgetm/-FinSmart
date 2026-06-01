@@ -1,6 +1,7 @@
 import { createApp, h } from 'vue'
 import App from './components/App.vue'
 import AdminPanel from './components/AdminPanel.vue'
+import BlogPostPage from './components/BlogPostPage.vue'
 import ContactFormPage from './components/ContactFormPage.vue'
 import PrivacyPage from './components/PrivacyPage.vue'
 
@@ -29,6 +30,7 @@ const page = window.__APP_PAGE__ ?? root?.dataset.page ?? 'site'
 const props = window.__APP_PROPS__ ?? {}
 const componentMap = {
     admin: AdminPanel,
+    blog: BlogPostPage,
     contact: ContactFormPage,
     privacy: PrivacyPage,
     site: App,

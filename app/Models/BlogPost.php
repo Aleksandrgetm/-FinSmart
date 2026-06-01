@@ -13,14 +13,12 @@ class BlogPost extends Model
         'content',
         'image',
         'published_at',
-        'is_published',
     ];
 
     protected function casts(): array
     {
         return [
             'published_at' => 'datetime',
-            'is_published' => 'boolean',
         ];
     }
 }

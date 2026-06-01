@@ -209,20 +209,40 @@ async function submitForm() {
       </header>
 
       <main class="contact-page">
-        <section class="contact-hero">
-          <div class="contact-hero__eyebrow">SIA E&amp;I FinSmart</div>
-          <h1>Sazinieties ar mums</h1>
-          <p>
-            Nosūtiet savu jautājumu vai komentāru, un mēs ar Jums sazināsimies tuvākajā laikā.
-          </p>
-        </section>
-
         <section class="contact-layout">
-          <article class="contact-card">
-            <h2>Kontaktforma</h2>
-            <p class="contact-card__intro">
-              Lūdzu, aizpildiet visus laukus. Mēs izmantojam Jūsu datus tikai, lai atbildētu uz iesniegto ziņu.
+          <section class="contact-copy">
+            <div class="contact-copy__eyebrow">SIA E&amp;I FINSMART</div>
+            <h1>Sazinieties ar mums</h1>
+            <p class="contact-copy__lead">
+              Pastāstiet mums par savu situāciju, un mēs palīdzēsim atrast piemērotāko risinājumu grāmatvedības jautājumos.
             </p>
+
+            <p class="contact-copy__note">
+              Mēs strādājam ar klientiem, kuriem ir svarīga skaidra atbilde, korekta dokumentu aprite un profesionāls partneris, uz kuru var paļauties ikdienā.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-details__group">
+                <div class="contact-details__label">Saziņa</div>
+                <a href="tel:+37126358426" class="contact-details__item">Evija – 26358426</a>
+                <a href="tel:+37129423614" class="contact-details__item">Ingūna – 29423614</a>
+                <a href="mailto:info@finsmart.lv" class="contact-details__item">info@finsmart.lv</a>
+              </div>
+
+              <div class="contact-details__group contact-details__group--hours">
+                <div class="contact-details__label">Darba laiks</div>
+                <div class="contact-details__item">Pirmdiena–Piektdiena, 09:00–18:00</div>
+              </div>
+            </div>
+          </section>
+
+          <article class="contact-card">
+            <div class="contact-card__header">
+              <h2>Kontaktforma</h2>
+              <p class="contact-card__intro">
+                Atstājiet ziņu, un mēs ar Jums sazināsimies tuvākajā laikā.
+              </p>
+            </div>
 
             <form class="contact-form" @submit.prevent="submitForm" novalidate>
               <div class="contact-form__grid">
@@ -233,6 +253,7 @@ async function submitForm() {
                     v-model="form[field.key]"
                     :type="field.type"
                     :autocomplete="field.autocomplete"
+                    :placeholder="field.label"
                     :aria-invalid="Boolean(errors[field.key])"
                   >
                   <p v-if="errors[field.key]" class="contact-form__error">{{ errors[field.key] }}</p>
@@ -245,6 +266,7 @@ async function submitForm() {
                   id="message"
                   v-model="form.message"
                   rows="7"
+                  placeholder="Aprakstiet savu jautājumu vai situāciju"
                   :aria-invalid="Boolean(errors.message)"
                 />
                 <p v-if="errors.message" class="contact-form__error">{{ errors.message }}</p>
@@ -253,9 +275,11 @@ async function submitForm() {
               <p v-if="generalError" class="contact-form__error contact-form__error--general">{{ generalError }}</p>
               <p v-if="successMessage" class="contact-form__success">{{ successMessage }}</p>
 
-              <button type="submit" class="contact-form__submit" :disabled="submitting">
-                {{ submitting ? 'Nosūta...' : 'Nosūtīt ziņu' }}
-              </button>
+              <div class="contact-form__actions">
+                <button type="submit" class="contact-form__submit" :disabled="submitting">
+                  {{ submitting ? 'Nosūta...' : 'Nosūtīt ziņu' }}
+                </button>
+              </div>
             </form>
           </article>
         </section>
@@ -267,7 +291,10 @@ async function submitForm() {
 <style scoped>
 .contact-shell {
   min-height: 100vh;
-  background: #103225;
+  background:
+    radial-gradient(circle at top left, rgba(201, 164, 92, 0.16), transparent 28%),
+    radial-gradient(circle at 85% 18%, rgba(32, 216, 102, 0.12), transparent 24%),
+    linear-gradient(180deg, #0b271f 0%, #103225 55%, #0d2d22 100%);
   color: #f7f7f3;
   font-family: "Source Serif 4", serif;
 }
@@ -407,116 +434,191 @@ async function submitForm() {
 }
 
 .contact-page {
-  width: min(1200px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 56px 0 72px;
-}
-
-.contact-hero {
-  margin-bottom: 28px;
-  padding: 52px 56px;
-  border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0b352a;
-}
-
-.contact-hero__eyebrow {
-  display: inline-flex;
-  margin-bottom: 18px;
-  color: #d4af37;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.contact-hero h1 {
-  margin: 0 0 18px;
-  font-size: clamp(2.2rem, 4vw, 3.8rem);
-  line-height: 1.08;
-  letter-spacing: 0.015em;
-  font-weight: 600;
-}
-
-.contact-hero p {
-  max-width: 54ch;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 1.08rem;
-  line-height: 1.75;
+  padding: 72px 0 84px;
 }
 
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  gap: 52px;
+  align-items: start;
+}
+
+.contact-copy {
+  position: relative;
+  padding: 28px 0 0;
+}
+
+.contact-copy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 88px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a45c 0%, rgba(201, 164, 92, 0) 100%);
+}
+
+.contact-copy__eyebrow {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: #d4af37;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.contact-copy h1 {
+  max-width: 8ch;
+  margin: 0 0 24px;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.contact-copy__lead {
+  max-width: 34ch;
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.contact-copy__note {
+  max-width: 34ch;
+  margin: 0 0 40px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.contact-details {
+  display: grid;
+  gap: 24px;
+}
+
+.contact-details__group {
+  max-width: 30rem;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-details__group--hours {
+  max-width: 24rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contact-details__label {
+  margin-bottom: 10px;
+  color: rgba(201, 164, 92, 0.95);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-details__item {
+  display: block;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-size: 1.04rem;
+  line-height: 1.9;
+  transition: color 180ms ease;
+}
+
+.contact-details__item:hover,
+.contact-details__item:focus-visible {
+  color: #ffffff;
 }
 
 .contact-card {
-  padding: 44px;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 40px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background: #0f4a38;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.contact-card__header {
+  margin-bottom: 28px;
 }
 
 .contact-card h2 {
-  margin: 0 0 12px;
-  font-size: 2rem;
+  margin: 0 0 10px;
+  font-size: 1.8rem;
   line-height: 1.2;
   font-weight: 600;
 }
 
 .contact-card__intro {
-  margin: 0 0 30px;
-  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  max-width: 32ch;
+  color: rgba(255, 255, 255, 0.74);
   font-size: 1rem;
   line-height: 1.7;
 }
 
 .contact-form {
   display: grid;
-  gap: 22px;
+  gap: 20px;
 }
 
 .contact-form__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 18px;
 }
 
 .contact-form__field {
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 
 .contact-form__field label {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.95rem;
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.93rem;
+  font-weight: 600;
 }
 
 .contact-form__field input,
 .contact-form__field textarea {
   width: 100%;
-  border: 1px solid rgba(32, 216, 102, 0.45);
-  border-radius: 16px;
-  background: rgba(8, 31, 24, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
   color: #ffffff;
-  padding: 15px 16px;
   font: inherit;
   line-height: 1.6;
   outline: none;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
-.contact-form__field input:focus,
-.contact-form__field textarea:focus {
-  border-color: #20d866;
-  box-shadow: 0 0 0 3px rgba(32, 216, 102, 0.12);
+.contact-form__field input {
+  height: 54px;
+  padding: 0 16px;
 }
 
 .contact-form__field textarea {
-  min-height: 180px;
+  min-height: 150px;
+  padding: 14px 16px;
   resize: vertical;
+}
+
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+  border-color: #20d866;
+  box-shadow: 0 0 0 2px rgba(32, 216, 102, 0.08);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .contact-form__error {
@@ -527,7 +629,7 @@ async function submitForm() {
 }
 
 .contact-form__error--general {
-  margin-top: -6px;
+  margin-top: -4px;
 }
 
 .contact-form__success {
@@ -537,33 +639,51 @@ async function submitForm() {
   line-height: 1.6;
 }
 
+.contact-form__actions {
+  display: flex;
+  align-items: center;
+  padding-top: 6px;
+}
+
 .contact-form__submit {
   width: fit-content;
-  min-width: 220px;
+  min-width: 250px;
   min-height: 52px;
-  padding: 0 28px;
-  border: 0;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   background: linear-gradient(180deg, #2f7a66, #276854);
   color: rgba(255, 255, 255, 0.94);
   font: inherit;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
   box-shadow: 0 12px 28px rgba(7, 27, 21, 0.18);
 }
 
 .contact-form__submit:hover:not(:disabled),
 .contact-form__submit:focus-visible:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 16px 32px rgba(7, 27, 21, 0.22);
   background: linear-gradient(180deg, #36836e, #2b705b);
+  box-shadow: 0 16px 32px rgba(7, 27, 21, 0.22);
+  transform: translateY(-1px);
 }
 
 .contact-form__submit:disabled {
   cursor: wait;
-  opacity: 0.8;
+  opacity: 0.78;
+}
+
+@media (max-width: 1100px) {
+  .contact-layout {
+    gap: 34px;
+  }
+
+  .contact-copy h1 {
+    max-width: none;
+  }
 }
 
 @media (max-width: 959px) {
@@ -574,6 +694,24 @@ async function submitForm() {
 
   .brand__text span {
     display: none;
+  }
+
+  .contact-page {
+    padding-top: 48px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-copy {
+    padding-top: 22px;
+  }
+
+  .contact-copy__lead,
+  .contact-copy__note {
+    max-width: 100%;
   }
 
   .contact-form__grid {
@@ -598,27 +736,38 @@ async function submitForm() {
   }
 
   .contact-page {
-    width: min(100% - 36px, 1200px);
+    width: min(100% - 32px, 1180px);
     padding: 28px 0 44px;
   }
 
-  .contact-hero,
+  .contact-copy h1 {
+    margin-bottom: 18px;
+    font-size: clamp(42px, 14vw, 54px);
+  }
+
+  .contact-copy__lead {
+    font-size: 1rem;
+  }
+
+  .contact-copy__note {
+    margin-bottom: 28px;
+  }
+
+  .contact-details__item {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
   .contact-card {
     padding: 24px;
-  }
-
-  .contact-hero {
-    border-radius: 24px;
-  }
-
-  .contact-card {
     border-radius: 22px;
   }
 
   .contact-card h2 {
-    font-size: 1.65rem;
+    font-size: 1.55rem;
   }
 
+  .contact-form__actions,
   .contact-form__submit {
     width: 100%;
   }

@@ -12,21 +12,24 @@ class PublicContentController extends Controller
     public function blogPosts(): JsonResponse
     {
         $posts = BlogPost::query()
-            ->where('is_published', true)
             ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
             ->orderByDesc('published_at')
             ->get()
-            ->map(fn (BlogPost $post) => [
-                'id' => $post->id,
-                'title' => $post->title,
-                'slug' => $post->slug,
-                'excerpt' => $post->excerpt,
-                'content' => $post->content,
-                'image_url' => $post->image ? Storage::disk('public')->url($post->image) : null,
-                'published_at' => $post->published_at?->toDateString(),
-            ]);
+            ->map(fn (BlogPost $post) => $this->transformBlogPost($post, includeContent: false));
 
         return response()->json($posts);
+    }
+
+    public function blogPost(string $slug): JsonResponse
+    {
+        $post = BlogPost::query()
+            ->where('slug', $slug)
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->firstOrFail();
+
+        return response()->json($this->transformBlogPost($post));
     }
 
     public function carouselImages(): JsonResponse
@@ -44,5 +47,19 @@ class PublicContentController extends Controller
             ]);
 
         return response()->json($images);
+    }
+
+    protected function transformBlogPost(BlogPost $post, bool $includeContent = true): array
+    {
+        return [
+            'id' => $post->id,
+            'title' => $post->title,
+            'slug' => $post->slug,
+            'excerpt' => $post->excerpt,
+            'content' => $includeContent ? $post->content : null,
+            'image' => $post->image,
+            'image_url' => $post->image ? '/storage/'.$post->image : null,
+            'published_at' => $post->published_at?->toDateString(),
+        ];
     }
 }

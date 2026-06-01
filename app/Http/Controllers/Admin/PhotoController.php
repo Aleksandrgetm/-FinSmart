@@ -23,7 +23,7 @@ class PhotoController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'photo' => ['required', 'image', 'max:5120'],
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
         $path = $data['photo']->storeAs(

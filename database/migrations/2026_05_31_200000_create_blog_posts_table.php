@@ -13,10 +13,9 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('excerpt', 500);
-            $table->longText('content')->nullable();
+            $table->longText('content');
             $table->string('image')->nullable();
-            $table->timestamp('published_at')->nullable();
-            $table->boolean('is_published')->default(false);
+            $table->timestamp('published_at');
             $table->timestamps();
         });
     }

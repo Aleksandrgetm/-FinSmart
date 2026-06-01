@@ -1,6 +1,7 @@
 @php
     $appProps = [
         'page' => $page ?? 'site',
+        'blogSlug' => $slug ?? null,
         'auth' => [
             'user' => auth()->user()
                 ? [

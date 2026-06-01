@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 const logoUrl = '/images/Logo.png'
 const heroImage = '/images/kontakti.jpg'
@@ -20,6 +20,33 @@ const props = defineProps({
 })
 
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
+const newsPosts = ref([])
+
+function formatBlogDate(value) {
+  if (!value) return ''
+
+  return new Intl.DateTimeFormat('lv-LV', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(new Date(value))
+}
+
+function blogImageUrl(post) {
+  return post.image ? `/storage/${post.image}` : post.image_url
+}
+
+async function loadBlogPosts() {
+  if (!props.routes.publicBlogPosts) return
+
+  const response = await fetch(props.routes.publicBlogPosts, {
+    headers: { Accept: 'application/json' },
+  })
+
+  if (response.ok) {
+    newsPosts.value = await response.json()
+  }
+}
 
 async function logout() {
   if (!props.routes.logout) return
@@ -168,7 +195,7 @@ const newsSlides = [
     alt: 'Roka ar pildspalvu un bloknotu',
   },
 ]
-const newsPosts = [
+const legacyNewsPosts = [
   {
     date: '05.12.2025',
     title: 'Virsgrāmatas pārskatīšanas ceļvedis',
@@ -185,6 +212,7 @@ const newsPosts = [
     text: 'Pazīmes, kas rāda, ka uzņēmums ir izaudzis no improvizācijas un vajadzīga strukturētāka pieeja.',
   },
 ]
+onMounted(loadBlogPosts)
 </script>
 
 <template>
@@ -444,14 +472,17 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
           <div class="news-grid">
             <article
               v-for="post in newsPosts"
-              :key="post.title"
+              :key="post.id"
               class="card news-card"
             >
+              <div v-if="blogImageUrl(post)" class="news-card__image">
+                <img :src="blogImageUrl(post)" :alt="post.title">
+              </div>
               <div class="news-card__body">
-                <div class="news-card__date">{{ post.date }}</div>
+                <div class="news-card__date">{{ formatBlogDate(post.published_at) }}</div>
                 <h3>{{ post.title }}</h3>
-                <p>{{ post.text }}</p>
-                <a href="#contacts" class="news-card__link">Lasīt vairāk</a>
+                <p>{{ post.excerpt }}</p>
+                <a :href="`/aktualitates/${post.slug}`" class="news-card__link">Lasīt vairāk</a>
               </div>
             </article>
           </div>
@@ -1720,11 +1751,17 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 .news-card {
   min-height: 100%;
+  overflow: hidden;
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(180deg, rgba(18, 60, 52, 0.82), rgba(14, 49, 40, 0.9));
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
   animation: fade-up 720ms ease both;
+}
+
+.news-card__image {
+  height: 210px;
+  overflow: hidden;
 }
 
 .news-card:nth-child(2) {

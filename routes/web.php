@@ -20,6 +20,10 @@ Route::get('/sazinaties', function () {
     return view('app', ['page' => 'contact']);
 })->name('contact');
 
+Route::get('/aktualitates/{slug}', function (string $slug) {
+    return view('app', ['page' => 'blog', 'slug' => $slug]);
+})->name('blog.show');
+
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
@@ -51,6 +55,7 @@ Route::middleware('auth')->group(function (): void {
 
 Route::prefix('api')->group(function (): void {
     Route::get('/blog-posts', [PublicContentController::class, 'blogPosts']);
+    Route::get('/blog-posts/{slug}', [PublicContentController::class, 'blogPost']);
     Route::get('/carousel-images', [PublicContentController::class, 'carouselImages']);
     Route::post('/contact-message', [ContactMessageController::class, 'send']);
 });
