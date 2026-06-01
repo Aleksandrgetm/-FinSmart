@@ -14,6 +14,7 @@
         'routes' => [
             'home' => route('home'),
             'privacy' => route('privacy'),
+            'contact' => route('contact'),
             'login' => route('login'),
             'dashboard' => auth()->check() ? route('dashboard') : '/dashboard',
             'logout' => auth()->check() ? route('logout') : null,
@@ -22,6 +23,7 @@
             'adminPhotos' => '/api/admin/photos',
             'publicBlogPosts' => '/api/blog-posts',
             'publicCarouselImages' => '/api/carousel-images',
+            'contactMessage' => '/api/contact-message',
         ],
     ];
 @endphp

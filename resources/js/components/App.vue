@@ -529,7 +529,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
               </div>
 
               <div class="contacts-panel__footer">
-                <a href="mailto:info@finsmart.lv" class="btn btn--primary contacts-panel__cta">
+                <a :href="props.routes.contact ?? '/sazinaties'" class="btn btn--primary contacts-panel__cta">
                   SAZIN&#256;TIES AR MUMS
                 </a>
               </div>

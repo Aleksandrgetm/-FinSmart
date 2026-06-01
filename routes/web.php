@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CarouselImageController;
 use App\Http\Controllers\Admin\PhotoController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\PublicContentController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,10 @@ Route::get('/', function () {
 Route::get('/privatuma-politika', function () {
     return view('app', ['page' => 'privacy']);
 })->name('privacy');
+
+Route::get('/sazinaties', function () {
+    return view('app', ['page' => 'contact']);
+})->name('contact');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -47,4 +52,5 @@ Route::middleware('auth')->group(function (): void {
 Route::prefix('api')->group(function (): void {
     Route::get('/blog-posts', [PublicContentController::class, 'blogPosts']);
     Route::get('/carousel-images', [PublicContentController::class, 'carouselImages']);
+    Route::post('/contact-message', [ContactMessageController::class, 'send']);
 });
