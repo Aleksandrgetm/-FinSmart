@@ -1,5 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import SiteFooter from './SiteFooter.vue'
+import SiteHeader from './SiteHeader.vue'
 
 const logoUrl = '/images/Logo.png'
 const heroImage = '/images/kontakti.jpg'
@@ -7,7 +9,6 @@ const expertOneImage = '/images/2-person.jpg'
 const expertTwoImage = '/images/1-person.jpg'
 const pricingImage = '/images/cenas.jpg'
 
-const menuOpen = ref(false)
 const props = defineProps({
   auth: {
     type: Object,
@@ -19,7 +20,6 @@ const props = defineProps({
   },
 })
 
-const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
 const newsPosts = ref([])
 
 function formatBlogDate(value) {
@@ -53,30 +53,6 @@ async function loadBlogPosts() {
     newsPosts.value = await response.json()
   }
 }
-
-async function logout() {
-  if (!props.routes.logout) return
-
-  await fetch(props.routes.logout, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: {
-      Accept: 'application/json',
-      'X-CSRF-TOKEN': csrfToken,
-    },
-  })
-
-  window.location.href = props.routes.home ?? '/'
-}
-
-const menu = [
-  { label: 'Sākums', href: '#home' },
-  { label: 'Par mums', href: '#about' },
-  { label: 'Pakalpojumi', href: '#services' },
-  { label: 'Cenas', href: '#pricing' },
-  { label: 'Aktualitātes', href: '#news' },
-  { label: 'Kontakti', href: '#contacts' },
-]
 
 const aboutPeople = [
   {
@@ -224,74 +200,7 @@ onMounted(loadBlogPosts)
 <template>
   <v-app>
     <div class="site-shell">
-      <header class="topbar">
-        <div class="topbar__inner">
-          <a href="#home" class="brand" @click="menuOpen = false">
-            <img :src="logoUrl" alt="FinSmart logo" class="brand__logo">
-            <div class="brand__text">
-              <strong>SIA E&I FinSmart</strong>
-              <span>Grāmatvedības pakalpojumi</span>
-            </div>
-          </a>
-
-          <nav class="menu d-none d-lg-flex">
-            <a
-              v-for="item in menu"
-              :key="item.href"
-              :href="item.href"
-              class="menu__link"
-            >
-              <span>{{ item.label }}</span>
-            </a>
-          </nav>
-
-          <div class="topbar__actions">
-            <template v-if="props.auth?.isAuthenticated">
-              <a :href="props.routes.dashboard" class="menu__link topbar__link d-none d-lg-inline-flex">
-                <span>Admin</span>
-              </a>
-              <button class="topbar__logout d-none d-lg-inline-flex" type="button" @click="logout">
-                Logout
-              </button>
-            </template>
-            <button
-              class="mobile-toggle d-lg-none"
-              type="button"
-              @click="menuOpen = !menuOpen"
-            >
-              {{ menuOpen ? 'Aizvērt' : 'Izvēlne' }}
-            </button>
-          </div>
-        </div>
-
-        <div v-if="menuOpen" class="mobile-menu d-lg-none">
-          <a
-            v-for="item in menu"
-            :key="`${item.href}-mobile`"
-            :href="item.href"
-            class="mobile-menu__link"
-            @click="menuOpen = false"
-          >
-            {{ item.label }}
-          </a>
-          <a
-            v-if="props.auth?.isAuthenticated"
-            :href="props.routes.dashboard"
-            class="mobile-menu__link"
-            @click="menuOpen = false"
-          >
-            Admin
-          </a>
-          <button
-            v-if="props.auth?.isAuthenticated"
-            type="button"
-            class="mobile-menu__link mobile-menu__button"
-            @click="logout"
-          >
-            Logout
-          </button>
-        </div>
-      </header>
+      <SiteHeader :auth="props.auth" :routes="props.routes" home-page />
 
       <main>
         <section id="home" class="hero">
@@ -488,7 +397,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
                 <div class="news-card__date">{{ formatBlogDate(post.published_at) }}</div>
                 <h3>{{ stripHtml(post.title) }}</h3>
                 <p>{{ stripHtml(post.excerpt) }}</p>
-                <a :href="`/aktualitates/${post.slug}`" class="news-card__link">Lasīt vairāk</a>
+                <a :href="`/aktualitates/${post.slug}`" class="news-card__link">Lasīt vairāk →</a>
               </div>
             </article>
           </div>
@@ -606,33 +515,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
           </article>
         </section>
       </main>
-
-      <footer class="footer">
-        <p>© 2025 SIA E&I FinSmart</p>
-        <p>Visas tiesības aizsargātas</p>
-        <p>
-          <a :href="props.routes.privacy ?? '/privatuma-politika'">Privātuma politika</a>
-          |
-          <a :href="`${props.routes.privacy ?? '/privatuma-politika'}#cookies`">Sīkdatņu paziņojums</a>
-        </p>
-        <p class="footer__socials">
-          <a href="https://www.facebook.com/finsmart.lv" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer__social-link">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M13.5 21v-7h2.35l.35-2.73H13.5V9.53c0-.79.22-1.33 1.35-1.33h1.44V5.76c-.25-.03-1.11-.11-2.11-.11-2.09 0-3.52 1.27-3.52 3.62v2h-2.37V14h2.37v7h2.84Z" />
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/company/e-i-finsmart" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer__social-link">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.94 8.5a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM5.5 9.75h2.88V19H5.5V9.75Zm4.69 0h2.76V11h.04c.38-.73 1.33-1.5 2.73-1.5 2.92 0 3.46 1.92 3.46 4.41V19H16.3v-4.51c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.18-1.73 2.39V19h-2.88V9.75Z" />
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/eifinsmart" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer__social-link">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9Zm9.45 1.35a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1ZM12 7.35A4.65 4.65 0 1 1 7.35 12 4.66 4.66 0 0 1 12 7.35Zm0 1.8A2.85 2.85 0 1 0 14.85 12 2.85 2.85 0 0 0 12 9.15Z" />
-            </svg>
-          </a>
-        </p>
-      </footer>
+      <SiteFooter :routes="props.routes" />
     </div>
   </v-app>
 </template>
@@ -1756,6 +1639,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .news-card {
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
   overflow: hidden;
   border-radius: 24px;
@@ -1782,7 +1667,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  height: 100%;
+  flex: 1;
   padding: 30px 30px 32px;
 }
 
@@ -1813,9 +1698,9 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   position: relative;
   margin-top: auto;
   padding-top: 24px;
-  color: #22B14C;
+  color: #d4af37;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   transition: color 180ms ease;
 }
 
@@ -1838,7 +1723,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .news-card:hover .news-card__link {
-  color: #d4af37;
+  color: #20d866;
 }
 
 .news-card:hover .news-card__link::after {
@@ -2273,3 +2158,5 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 }
 </style>
+
+

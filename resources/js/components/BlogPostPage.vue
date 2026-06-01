@@ -1,10 +1,16 @@
-<script setup>
+﻿<script setup>
 import { onMounted, ref } from 'vue'
+import SiteFooter from './SiteFooter.vue'
+import SiteHeader from './SiteHeader.vue'
 
 const props = defineProps({
   routes: {
     type: Object,
     default: () => ({}),
+  },
+  auth: {
+    type: Object,
+    default: () => ({ isAuthenticated: false, user: null }),
   },
   blogSlug: {
     type: String,
@@ -12,7 +18,6 @@ const props = defineProps({
   },
 })
 
-const logoUrl = '/images/Logo.png'
 const post = ref(null)
 const loading = ref(true)
 const errorMessage = ref('')
@@ -65,33 +70,29 @@ async function loadPost() {
   }
 }
 
+
 onMounted(loadPost)
 </script>
 
 <template>
   <v-app>
-    <div class="blog-page">
-      <header class="blog-topbar">
-        <a :href="routes.home ?? '/'" class="blog-brand">
-          <img :src="logoUrl" alt="FinSmart logo">
-          <span>SIA E&amp;I FinSmart</span>
-        </a>
-        <a :href="`${routes.home ?? '/'}#news`" class="blog-back">Atpakaļ uz aktualitātēm</a>
-      </header>
+    <div class="site-shell blog-page">
+      <SiteHeader :auth="auth" :routes="routes" />
 
       <main class="blog-main">
         <div v-if="loading" class="blog-status">Ielādē ierakstu...</div>
         <div v-else-if="errorMessage" class="blog-status">{{ errorMessage }}</div>
 
         <article v-else-if="post" class="blog-article">
+          <a :href="`${routes.home ?? '/'}#news`" class="blog-back">Atpakaļ uz aktualitātēm</a>
           <img v-if="blogImageUrl(post)" :src="blogImageUrl(post)" :alt="stripHtml(post.title)" class="blog-article__image">
           <p class="blog-article__date">{{ formatDate(post.published_at) }}</p>
           <h1>{{ stripHtml(post.title) }}</h1>
           <p class="blog-article__excerpt">{{ stripHtml(post.excerpt) }}</p>
           <div class="blog-article__content" v-html="sanitizeHtml(post.content)" />
-          <a :href="`${routes.home ?? '/'}#news`" class="blog-article__back">Atpakaļ uz aktualitātēm</a>
         </article>
       </main>
+      <SiteFooter :routes="routes" />
     </div>
   </v-app>
 </template>
@@ -106,47 +107,24 @@ onMounted(loadPost)
   font-family: "Source Serif 4", serif;
 }
 
-.blog-topbar {
-  max-width: 1180px;
-  min-height: 96px;
-  margin: 0 auto;
-  padding: 18px 24px;
-  display: flex;
+.blog-back {
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.blog-brand,
-.blog-back,
-.blog-article__back {
-  color: #ffffff;
+  display: inline-flex;
+  margin-bottom: 28px;
+  color: #d4af37;
+  font-weight: 700;
   text-decoration: none;
 }
 
-.blog-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 700;
-}
-
-.blog-brand img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
-
-.blog-back,
-.blog-article__back {
-  color: #d4af37;
-  font-weight: 700;
+.blog-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .blog-main {
   max-width: 900px;
   margin: 0 auto;
-  padding: 48px 24px 88px;
+  padding: 72px 24px 88px;
 }
 
 .blog-status {
@@ -217,19 +195,15 @@ onMounted(loadPost)
   color: #ffffff;
 }
 
-.blog-article__back {
-  display: inline-flex;
-  margin-top: 42px;
-}
-
 @media (max-width: 640px) {
-  .blog-topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .blog-main {
-    padding-top: 28px;
+    padding: 42px 16px 72px;
   }
 }
 </style>
+
+
+
+
+
+

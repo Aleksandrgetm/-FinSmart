@@ -1,30 +1,23 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
+import SiteFooter from './SiteFooter.vue'
+import SiteHeader from './SiteHeader.vue'
 
-const logoUrl = '/images/Logo.png'
-const menuOpen = ref(false)
 const submitting = ref(false)
 const successMessage = ref('')
 const generalError = ref('')
 
 const props = defineProps({
+  auth: {
+    type: Object,
+    default: () => ({ isAuthenticated: false, user: null }),
+  },
   routes: {
     type: Object,
     default: () => ({}),
   },
 })
 
-const homeUrl = props.routes.home ?? '/'
-const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? ''
-
-const menu = [
-  { label: 'Sākums', href: `${homeUrl}#home` },
-  { label: 'Par mums', href: `${homeUrl}#about` },
-  { label: 'Pakalpojumi', href: `${homeUrl}#services` },
-  { label: 'Cenas', href: `${homeUrl}#pricing` },
-  { label: 'Aktualitātes', href: `${homeUrl}#news` },
-  { label: 'Kontakti', href: `${homeUrl}#contacts` },
-]
 
 const form = reactive({
   first_name: '',
@@ -163,50 +156,7 @@ async function submitForm() {
 <template>
   <v-app>
     <div class="contact-shell">
-      <header class="topbar">
-        <div class="topbar__inner">
-          <a :href="homeUrl" class="brand" @click="menuOpen = false">
-            <img :src="logoUrl" alt="FinSmart logo" class="brand__logo">
-            <div class="brand__text">
-              <strong>SIA E&amp;I FinSmart</strong>
-              <span>Grāmatvedības pakalpojumi</span>
-            </div>
-          </a>
-
-          <nav class="menu d-none d-lg-flex">
-            <a
-              v-for="item in menu"
-              :key="item.href"
-              :href="item.href"
-              class="menu__link"
-            >
-              <span>{{ item.label }}</span>
-            </a>
-          </nav>
-
-          <div class="topbar__actions">
-            <button
-              class="mobile-toggle d-lg-none"
-              type="button"
-              @click="menuOpen = !menuOpen"
-            >
-              {{ menuOpen ? 'Aizvērt' : 'Izvēlne' }}
-            </button>
-          </div>
-        </div>
-
-        <div v-if="menuOpen" class="mobile-menu d-lg-none">
-          <a
-            v-for="item in menu"
-            :key="`${item.href}-mobile`"
-            :href="item.href"
-            class="mobile-menu__link"
-            @click="menuOpen = false"
-          >
-            {{ item.label }}
-          </a>
-        </div>
-      </header>
+      <SiteHeader :auth="props.auth" :routes="props.routes" />
 
       <main class="contact-page">
         <section class="contact-layout">
@@ -284,6 +234,8 @@ async function submitForm() {
           </article>
         </section>
       </main>
+
+      <SiteFooter :routes="props.routes" />
     </div>
   </v-app>
 </template>
@@ -773,3 +725,5 @@ async function submitForm() {
   }
 }
 </style>
+
+
