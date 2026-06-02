@@ -2335,9 +2335,13 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 
   .specialist-card__image {
-    height: 280px;
-    min-height: 280px;
+    height: 320px;
+    min-height: 320px;
     border-radius: 20px;
+  }
+
+  .specialist-card__image img {
+    object-position: center 18%;
   }
 
   .pricing-hero {
@@ -2492,8 +2496,12 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 
   .specialist-card__image {
-    height: 220px;
-    min-height: 220px;
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .specialist-card__image img {
+    object-position: center 16%;
   }
 
   .service-card__body {
