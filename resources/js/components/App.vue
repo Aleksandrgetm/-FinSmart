@@ -238,7 +238,12 @@ onMounted(async () => {
           <div class="hero__overlay" />
           <div class="hero__inner">
             <div class="hero__content">
-              <h1>Grāmatvedība ar gudru skatījumu un līdzsvaru skaitļos</h1>
+              <h1>
+                <span class="hero__line hero__line--mobile"> Grāmatvedība</span>
+                <span class="hero__line hero__line--mobile"> ar gudru skatījumu</span>
+                <span class="hero__line hero__line--mobile"> un līdzsvaru</span>
+                <span class="hero__line hero__line--mobile"> skaitļos</span>
+              </h1>
               <p>
                 E&I FinSmart – tur, kur cipari sastopas ar cilvēcīgu un saprotamu pieeju
               </p>
@@ -1883,6 +1888,10 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   transform: scaleX(1);
 }
 
+.hero__line {
+  display: inline;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -2251,16 +2260,27 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .hero__content {
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .hero h1 {
-    max-width: 9ch;
-    font-size: clamp(2rem, 9.2vw, 2.95rem);
-    line-height: 1.01;
+    max-width: none;
+    margin-inline: auto;
+    font-size: clamp(1.9rem, 8vw, 2.65rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
   }
 
   .hero p {
     max-width: 27rem;
+    margin-inline: auto;
     font-size: 0.98rem;
     line-height: 1.65;
   }
@@ -2406,13 +2426,29 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 
   .hero h1 {
-    max-width: 8.5ch;
-    font-size: clamp(1.82rem, 8.8vw, 2.38rem);
-    line-height: 1.04;
+    max-width: none;
+    margin-inline: auto;
+    font-size: clamp(1.56rem, 7vw, 1.94rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .hero__line--mobile {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+    white-space: nowrap;
   }
 
   .hero p {
     max-width: 22rem;
+    margin-inline: auto;
     font-size: 0.92rem;
     line-height: 1.6;
   }
