@@ -1161,13 +1161,19 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
-  padding: 0 16px;
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 0 22px;
   border-radius: 999px;
-  background: #20d866;
-  color: #062e23;
-  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #2f7a66 0%, #276854 100%);
+  box-shadow: 0 12px 28px rgba(7, 27, 21, 0.18);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.82rem;
   font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .admin-file-control__name {

@@ -84,7 +84,6 @@ onMounted(loadPost)
         <div v-else-if="errorMessage" class="blog-status">{{ errorMessage }}</div>
 
         <article v-else-if="post" class="blog-article">
-          <a :href="`${routes.home ?? '/'}#news`" class="blog-back">Atpakaļ uz aktualitātēm</a>
           <img v-if="blogImageUrl(post)" :src="blogImageUrl(post)" :alt="stripHtml(post.title)" class="blog-article__image">
           <p class="blog-article__date">{{ formatDate(post.published_at) }}</p>
           <h1>{{ stripHtml(post.title) }}</h1>
@@ -105,20 +104,6 @@ onMounted(loadPost)
     linear-gradient(180deg, #0b271f 0%, #103225 100%);
   color: #ffffff;
   font-family: "Source Serif 4", serif;
-}
-
-.blog-back {
-  align-items: center;
-  display: inline-flex;
-  margin-bottom: 28px;
-  color: #d4af37;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.blog-back:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .blog-main {
@@ -151,10 +136,12 @@ onMounted(loadPost)
 
 .blog-article h1 {
   margin: 0 0 22px;
-  font-size: clamp(2.4rem, 7vw, 4.4rem);
-  line-height: 1.05;
+  font-size: 32px;
+  line-height: 1.2;
   font-weight: 650;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .blog-article__excerpt {
@@ -193,6 +180,20 @@ onMounted(loadPost)
 
 .blog-article__content :deep(strong) {
   color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .blog-article h1 {
+    font-size: 40px;
+    line-height: 1.15;
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-article h1 {
+    font-size: 48px;
+    line-height: 1.1;
+  }
 }
 
 @media (max-width: 640px) {
