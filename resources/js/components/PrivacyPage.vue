@@ -152,6 +152,7 @@ const props = defineProps({
 <style scoped>
 .privacy-shell {
   min-height: 100vh;
+  overflow-x: clip;
   background: #103225;
   color: #f7f7f3;
   font-family: "Source Serif 4", serif;
@@ -321,6 +322,7 @@ const props = defineProps({
   line-height: 1.08;
   letter-spacing: 0.015em;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .privacy-layout {
@@ -363,6 +365,7 @@ const props = defineProps({
   text-decoration: none;
   font-size: 0.88rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
   transition: color 180ms ease;
 }
 
@@ -396,6 +399,7 @@ const props = defineProps({
   color: rgba(255, 255, 255, 0.9);
   font-size: 18px;
   line-height: 1.9;
+  overflow-wrap: anywhere;
 }
 
 .privacy-section p {
@@ -527,6 +531,38 @@ const props = defineProps({
 
   .privacy-section + .privacy-section {
     margin-top: 44px;
+  }
+}
+
+@media (max-width: 479px) {
+  .privacy-page {
+    width: min(100% - 24px, 1400px);
+    padding: 18px 0 32px;
+  }
+
+  .privacy-hero,
+  .privacy-document,
+  .privacy-nav__card {
+    padding: 18px;
+  }
+
+  .privacy-hero h1 {
+    font-size: clamp(1.95rem, 9vw, 2.5rem);
+  }
+
+  .privacy-section h2 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .privacy-section p,
+  .privacy-section li {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .privacy-section ul {
+    padding-left: 20px;
   }
 }
 </style>

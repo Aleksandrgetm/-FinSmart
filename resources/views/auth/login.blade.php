@@ -10,6 +10,7 @@
             min-height: 100vh;
             display: grid;
             place-items: center;
+            overflow-x: hidden;
             background: #103225;
             color: #f7f7f3;
             font-family: "Plus Jakarta Sans", sans-serif;
@@ -64,6 +65,7 @@
 
         button {
             width: 100%;
+            min-height: 48px;
             padding: 15px 18px;
             border: 0;
             border-radius: 14px;
@@ -77,6 +79,28 @@
             margin: 0 0 18px;
             color: #ffd9d9;
             font-size: 0.92rem;
+        }
+
+        @media (max-width: 479px) {
+            .login-card {
+                margin: 12px;
+                padding: 22px 18px;
+                border-radius: 22px;
+            }
+
+            h1 {
+                font-size: 1.55rem;
+            }
+
+            p {
+                margin-bottom: 18px;
+                font-size: 0.95rem;
+            }
+
+            input[type="email"],
+            input[type="password"] {
+                padding: 13px 14px;
+            }
         }
     </style>
 </head>

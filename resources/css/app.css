@@ -14,14 +14,35 @@
     background: #0F2D1E;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
     margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 a {
     color: inherit;
+}
+
+#app {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
 }

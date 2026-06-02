@@ -47,6 +47,7 @@ defineProps({
 
 .footer p {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .footer a {
@@ -67,8 +68,8 @@ defineProps({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   color: rgba(247, 247, 243, 0.9);
 }
 
@@ -81,5 +82,17 @@ defineProps({
 .footer a:hover,
 .footer a:focus-visible {
   color: #d4af37;
+}
+
+@media (max-width: 479px) {
+  .footer {
+    padding: 22px 16px 34px;
+    font-size: 0.82rem;
+    line-height: 1.75;
+  }
+
+  .footer__socials {
+    gap: 12px;
+  }
 }
 </style>

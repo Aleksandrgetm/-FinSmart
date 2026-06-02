@@ -732,6 +732,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .admin-shell {
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 10% -8%, rgba(212, 175, 55, 0.16), transparent 28%),
     radial-gradient(circle at 92% 8%, rgba(32, 216, 102, 0.1), transparent 28%),
@@ -786,6 +787,7 @@ onBeforeUnmount(() => {
   margin: 8px 0 0;
   font-weight: 700;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 .admin-topbar h1 {
@@ -796,6 +798,7 @@ onBeforeUnmount(() => {
 .admin-topbar__meta {
   margin: 8px 0 0;
   color: rgba(247, 247, 243, 0.72);
+  overflow-wrap: anywhere;
 }
 
 .admin-topbar__actions,
@@ -1007,6 +1010,7 @@ onBeforeUnmount(() => {
   max-width: 520px;
   color: rgba(255, 255, 255, 0.68);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .admin-form,
@@ -1356,6 +1360,7 @@ onBeforeUnmount(() => {
 .admin-item__body p:not(.admin-item__meta) {
   color: rgba(247, 247, 243, 0.72);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .admin-item__actions {
@@ -1520,6 +1525,98 @@ onBeforeUnmount(() => {
 
   .admin-upload-zone {
     min-height: 180px;
+  }
+}
+
+@media (max-width: 479px) {
+  .admin-topbar__inner,
+  .admin-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .admin-topbar__inner {
+    gap: 16px;
+  }
+
+  .admin-topbar h1 {
+    font-size: clamp(1.7rem, 9vw, 2.2rem);
+  }
+
+  .admin-topbar__meta {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .admin-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-tab {
+    min-width: 0;
+    padding-inline: 14px;
+  }
+
+  .admin-summary-card,
+  .admin-panel,
+  .admin-item,
+  .admin-photo-card {
+    border-radius: 18px;
+  }
+
+  .admin-panel {
+    padding: 16px;
+  }
+
+  .admin-panel__header--row {
+    gap: 14px;
+  }
+
+  .admin-rich-editor__toolbar {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .admin-editor-btn {
+    min-height: 34px;
+    padding-inline: 9px;
+    font-size: 0.74rem;
+  }
+
+  .admin-file-control,
+  .admin-upload-zone {
+    border-radius: 18px;
+  }
+
+  .admin-upload-zone {
+    min-height: 156px;
+    padding: 18px;
+  }
+
+  .admin-upload-zone__icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    font-size: 1.7rem;
+  }
+
+  .admin-item {
+    padding: 16px;
+  }
+
+  .admin-item__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .admin-text-btn {
+    text-align: left;
+  }
+
+  .admin-photo-card__body {
+    padding: 14px;
   }
 }
 </style>

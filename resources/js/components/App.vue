@@ -580,6 +580,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
 .site-shell {
   min-height: 100vh;
+  overflow-x: clip;
   background: #103225;
   color: #f7f7f3;
   font-family: "Source Serif 4", serif;
@@ -829,6 +830,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   font-family: "Source Serif 4", serif;
   font-weight: 600;
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
 }
 
 .specialist-card h3,
@@ -840,6 +842,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   font-family: "Source Serif 4", serif;
   font-weight: 500;
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
 }
 
 .hero h1 {
@@ -1976,6 +1979,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   margin: 0;
   color: #ffffff;
   line-height: 1.62;
+  overflow-wrap: anywhere;
 }
 
 .contacts-detail__body p + p {
@@ -2171,12 +2175,27 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   }
 
   .hero {
-    min-height: 680px;
+    min-height: 620px;
   }
 
   .hero__inner {
-    min-height: 680px;
-    padding-top: 72px;
+    min-height: 620px;
+    padding-top: 56px;
+    padding-bottom: 52px;
+  }
+
+  .hero__content {
+    max-width: 720px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.1rem, 7vw, 4.9rem);
+    line-height: 0.98;
+  }
+
+  .hero p {
+    max-width: 34rem;
+    font-size: 1.02rem;
   }
 
   .pricing-hero {
@@ -2220,8 +2239,30 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
     font-size: 0.92rem;
   }
 
+  .hero {
+    min-height: 540px;
+  }
+
+  .hero__inner {
+    min-height: 540px;
+    padding-top: 38px;
+    padding-bottom: 40px;
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
   .hero h1 {
-    font-size: clamp(2.4rem, 12vw, 3.7rem);
+    max-width: 9ch;
+    font-size: clamp(2rem, 9.2vw, 2.95rem);
+    line-height: 1.01;
+  }
+
+  .hero p {
+    max-width: 27rem;
+    font-size: 0.98rem;
+    line-height: 1.65;
   }
 
   .btn,
@@ -2231,6 +2272,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .hero__actions {
     flex-direction: column;
+    gap: 12px;
   }
 
   .card,
@@ -2341,6 +2383,154 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .news-card__body {
     padding: 28px 24px 30px;
+  }
+}
+
+@media (max-width: 479px) {
+  .topbar__inner,
+  .section,
+  .hero__inner,
+  .mobile-menu {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+
+  .hero__inner {
+    min-height: 500px;
+    padding-top: 28px;
+    padding-bottom: 34px;
+  }
+
+  .hero h1 {
+    max-width: 8.5ch;
+    font-size: clamp(1.82rem, 8.8vw, 2.38rem);
+    line-height: 1.04;
+  }
+
+  .hero p {
+    max-width: 22rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .hero__actions {
+    gap: 10px;
+  }
+
+  .section {
+    padding-top: 60px;
+    padding-bottom: 0;
+  }
+
+  .section--last {
+    padding-bottom: 68px;
+  }
+
+  .section__intro {
+    margin-bottom: 28px;
+  }
+
+  .section__intro h2 {
+    font-size: clamp(1.72rem, 8vw, 2.2rem);
+  }
+
+  .section__intro p {
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .about-feature {
+    padding: 24px 18px;
+    gap: 22px;
+    border-radius: 28px;
+  }
+
+  .specialist-card,
+  .price-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .specialist-card__image {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .service-card__body {
+    padding: 18px 18px 22px;
+  }
+
+  .service-card h3,
+  .price-card h3 {
+    font-size: 1.45rem;
+    line-height: 1.18;
+  }
+
+  .pricing-hero {
+    height: 240px;
+    margin-bottom: 44px;
+    border-radius: 24px;
+  }
+
+  .pricing-note {
+    margin-top: 56px;
+    margin-bottom: 72px;
+  }
+
+  .pricing-note__cta,
+  .contacts-panel__cta {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .news-carousel {
+    border-radius: 24px;
+    min-height: 400px;
+  }
+
+  .news-carousel :deep(.v-window__container),
+  .news-carousel :deep(.v-carousel-item) {
+    min-height: 400px !important;
+    height: 400px !important;
+  }
+
+  .news-carousel__nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .news-card__body {
+    padding: 22px 18px 24px;
+  }
+
+  .contacts-layout,
+  .contacts-panel,
+  .card {
+    border-radius: 22px;
+  }
+
+  .contacts-panel {
+    padding: 24px 18px;
+    gap: 20px;
+  }
+
+  .contacts-detail {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .contacts-detail__label {
+    font-size: 0.76rem;
+  }
+
+  .contacts-detail__body p {
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
 }
 </style>

@@ -99,6 +99,7 @@ onMounted(loadPost)
 <style scoped>
 .blog-page {
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.13), transparent 24%),
     linear-gradient(180deg, #0b271f 0%, #103225 100%);
@@ -149,6 +150,7 @@ onMounted(loadPost)
   color: rgba(255, 255, 255, 0.8);
   font-size: 1.22rem;
   line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .blog-article__content {
@@ -157,6 +159,7 @@ onMounted(loadPost)
   color: rgba(255, 255, 255, 0.84);
   font-size: 1.05rem;
   line-height: 1.9;
+  overflow-wrap: anywhere;
 }
 
 .blog-article__content p {
@@ -199,6 +202,44 @@ onMounted(loadPost)
 @media (max-width: 640px) {
   .blog-main {
     padding: 42px 16px 72px;
+  }
+}
+
+@media (max-width: 479px) {
+  .blog-main {
+    padding: 28px 14px 56px;
+  }
+
+  .blog-article__image {
+    margin-bottom: 24px;
+    border-radius: 18px;
+  }
+
+  .blog-article__date {
+    margin-bottom: 12px;
+    font-size: 0.74rem;
+  }
+
+  .blog-article h1 {
+    margin-bottom: 16px;
+    font-size: 28px;
+    line-height: 1.22;
+  }
+
+  .blog-article__excerpt {
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .blog-article__content {
+    gap: 14px;
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .blog-article__content :deep(h2) {
+    font-size: 1.28rem;
   }
 }
 </style>

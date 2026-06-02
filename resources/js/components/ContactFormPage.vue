@@ -243,6 +243,7 @@ async function submitForm() {
 <style scoped>
 .contact-shell {
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(circle at top left, rgba(201, 164, 92, 0.16), transparent 28%),
     radial-gradient(circle at 85% 18%, rgba(32, 216, 102, 0.12), transparent 24%),
@@ -430,6 +431,7 @@ async function submitForm() {
   line-height: 1;
   letter-spacing: -0.03em;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .contact-copy__lead {
@@ -480,6 +482,7 @@ async function submitForm() {
   text-decoration: none;
   font-size: 1.04rem;
   line-height: 1.9;
+  overflow-wrap: anywhere;
   transition: color 180ms ease;
 }
 
@@ -722,6 +725,52 @@ async function submitForm() {
   .contact-form__actions,
   .contact-form__submit {
     width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .contact-page {
+    width: min(100% - 24px, 1180px);
+    padding: 22px 0 34px;
+  }
+
+  .contact-copy {
+    padding-top: 16px;
+  }
+
+  .contact-copy h1 {
+    font-size: clamp(2.1rem, 11vw, 2.9rem);
+    line-height: 1.02;
+  }
+
+  .contact-copy__lead,
+  .contact-copy__note,
+  .contact-card__intro {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .contact-details {
+    gap: 18px;
+  }
+
+  .contact-card {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .contact-form {
+    gap: 16px;
+  }
+
+  .contact-form__field input {
+    height: 50px;
+    padding-inline: 14px;
+  }
+
+  .contact-form__field textarea {
+    min-height: 132px;
+    padding: 12px 14px;
   }
 }
 </style>
