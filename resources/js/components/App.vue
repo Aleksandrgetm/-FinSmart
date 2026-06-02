@@ -376,7 +376,6 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
             <v-carousel
               class="news-carousel"
               cycle
-              height="500"
               hide-delimiter-background
               show-arrows="hover"
             >
@@ -407,7 +406,10 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
                 :key="slide.id ?? slide.image"
               >
                 <div class="news-carousel__frame">
-                  <img :src="slide.image" :alt="slide.alt" class="news-carousel__image">
+                  <div class="news-carousel__backdrop" :style="{ backgroundImage: `url(${slide.image})` }" />
+                  <div class="news-carousel__media">
+                    <img :src="slide.image" :alt="slide.alt" class="news-carousel__image">
+                  </div>
                 </div>
               </v-carousel-item>
             </v-carousel>
@@ -1580,19 +1582,52 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .news-carousel {
+  min-height: 700px;
   border-radius: 36px;
   overflow: hidden;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(180deg, #103225 0%, #0b271f 100%);
+  box-shadow: 0 36px 80px rgba(5, 19, 14, 0.28);
 }
 
 .news-carousel :deep(.v-window__controls) {
-  padding: 0 18px;
+  padding: 0 20px;
+  z-index: 4;
+}
+
+.news-carousel :deep(.v-window__container),
+.news-carousel :deep(.v-carousel-item) {
+  min-height: 700px !important;
+  height: 700px !important;
+  overflow: hidden !important;
+}
+
+.news-carousel :deep(.v-window-item) {
+  transition:
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .news-carousel :deep(.v-carousel__controls) {
-  gap: 8px;
-  height: 44px;
-  background: linear-gradient(180deg, rgba(10, 39, 30, 0), rgba(10, 39, 30, 0.18));
+  position: absolute;
+  inset: auto auto 16px 50% !important;
+  right: auto !important;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  margin: 0;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: max-content;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(8, 25, 20, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
 }
 
 .news-carousel :deep(.v-carousel__controls__item) {
@@ -1600,48 +1635,126 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 }
 
 .news-carousel :deep(.v-btn--icon.v-carousel__controls__item) {
-  width: 8px;
-  height: 8px;
-  min-width: 8px;
-  opacity: 0.45;
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  border-radius: 999px;
+  opacity: 0.5;
+  transform: scale(1);
+  transition:
+    transform 240ms ease,
+    opacity 240ms ease,
+    background-color 240ms ease,
+    width 240ms ease;
 }
 
 .news-carousel :deep(.v-btn--icon.v-carousel__controls__item.v-btn--active) {
   opacity: 1;
+  width: 28px;
+  background: #d4af37;
+  transform: scale(1.02);
 }
 
 .news-carousel__frame {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
+  min-height: 100%;
+  padding: 0 0 72px;
+  box-sizing: border-box;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(11, 39, 31, 0.92), rgba(7, 27, 21, 0.98));
+}
+
+.news-carousel__backdrop {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(20px) saturate(1.08) brightness(0.72);
+  transform: scale(1.06);
+  opacity: 0.92;
+}
+
+.news-carousel__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 24, 19, 0.14) 0%, rgba(7, 24, 19, 0.26) 100%),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.02), transparent 58%);
+  pointer-events: none;
+}
+
+.news-carousel__media {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .news-carousel__image {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: cover;
+  object-position: center;
+  transform: scale(1.015);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease;
+}
+
+.news-carousel :deep(.v-window-item--active) .news-carousel__image {
+  transform: scale(1.005);
 }
 
 .news-carousel__nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  background: rgba(241, 245, 242, 0.68);
+  background: rgba(248, 250, 248, 0.78);
   color: #103225;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(12px);
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  box-shadow: 0 14px 30px rgba(4, 16, 12, 0.18);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .news-carousel__nav:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.86);
-  border-color: rgba(212, 175, 55, 0.32);
+  transform: translateY(-1px) scale(1.02);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(212, 175, 55, 0.34);
+  box-shadow: 0 18px 36px rgba(4, 16, 12, 0.22);
+}
+
+.news-carousel :deep(.v-window__left),
+.news-carousel :deep(.v-window__right) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.news-carousel :deep(.v-window__left) {
+  left: 18px;
+}
+
+.news-carousel :deep(.v-window__right) {
+  right: 18px;
 }
 
 .news-carousel__nav-icon {
@@ -2031,11 +2144,13 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .news-carousel {
     border-radius: 32px;
+    min-height: 560px;
   }
 
   .news-carousel :deep(.v-window__container),
   .news-carousel :deep(.v-carousel-item) {
-    height: 380px !important;
+    min-height: 560px !important;
+    height: 560px !important;
   }
 }
 
@@ -2193,16 +2308,35 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
   .news-carousel {
     border-radius: 28px;
+    min-height: 440px;
   }
 
   .news-carousel :deep(.v-window__container),
   .news-carousel :deep(.v-carousel-item) {
-    height: 260px !important;
+    min-height: 440px !important;
+    height: 440px !important;
+  }
+
+  .news-carousel__frame {
+    padding: 0 0 60px;
+  }
+
+  .news-carousel__image {
+    object-fit: contain;
+    transform: scale(1);
   }
 
   .news-carousel__nav {
     width: 42px;
     height: 42px;
+  }
+
+  .news-carousel :deep(.v-window__left) {
+    left: 10px;
+  }
+
+  .news-carousel :deep(.v-window__right) {
+    right: 10px;
   }
 
   .news-card__body {
