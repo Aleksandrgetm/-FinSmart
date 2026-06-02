@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\BlogPost;
 use App\Models\CarouselImage;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Storage;
 
 class PublicContentController extends Controller
 {
@@ -42,7 +41,7 @@ class PublicContentController extends Controller
             ->map(fn (CarouselImage $image) => [
                 'id' => $image->id,
                 'title' => $image->title,
-                'image_url' => Storage::disk('public')->url($image->image),
+                'image_url' => '/storage/'.$image->image,
                 'sort_order' => $image->sort_order,
             ]);
 

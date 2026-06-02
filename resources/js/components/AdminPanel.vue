@@ -261,6 +261,18 @@ function formatDate(value) {
   }).format(new Date(value))
 }
 
+function formatPhotoDate(value) {
+  if (!value) return 'Datums nav pieejams'
+
+  return new Intl.DateTimeFormat('lv-LV', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value))
+}
+
 function resetBlogForm() {
   Object.assign(blogForm, {
     id: null,
@@ -394,6 +406,16 @@ async function deleteBlog(id) {
   successMessage.value = 'Izmaiņas saglabātas.'
 }
 
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => resolve(String(reader.result ?? ''))
+    reader.onerror = () => reject(new Error('NeizdevÄs nolasÄ«t izvÄ“lÄ“to failu.'))
+    reader.readAsDataURL(file)
+  })
+}
+
 async function uploadPhoto() {
   if (!photoFile.value) return
 
@@ -401,12 +423,25 @@ async function uploadPhoto() {
   clearMessages()
 
   try {
-    const formData = new FormData()
-    formData.append('photo', photoFile.value)
+    if (!allowedImageTypes.includes(photoFile.value.type)) {
+      errorMessage.value = 'AttÄ“lam jÄbÅ«t JPG, JPEG, PNG vai WEBP formÄtÄ.'
+      return
+    }
+
+    if (photoFile.value.size > 4 * 1024 * 1024) {
+      errorMessage.value = 'AttÄ“ls nedrÄ«kst pÄrsniegt 4 MB.'
+      return
+    }
+
+    const photoData = await readFileAsDataUrl(photoFile.value)
 
     await apiFetch(props.routes.adminPhotos, {
       method: 'POST',
-      body: formData,
+      body: JSON.stringify({
+        photo_name: photoFile.value.name,
+        photo_mime_type: photoFile.value.type,
+        photo_data: photoData,
+      }),
     })
 
     photoFile.value = null
@@ -419,11 +454,11 @@ async function uploadPhoto() {
   }
 }
 
-async function deletePhoto(path) {
+async function deletePhoto(id) {
   clearMessages()
   await apiFetch(props.routes.adminPhotos, {
     method: 'DELETE',
-    body: JSON.stringify({ path }),
+    body: JSON.stringify({ id }),
   })
 
   await loadPhotos()
@@ -677,12 +712,12 @@ onBeforeUnmount(() => {
                 <span>Augšupielādējiet pirmo attēlu, lai tas parādītos bibliotēkā.</span>
               </div>
               <div v-else class="admin-photo-grid">
-                <article v-for="photo in photos" :key="photo.path" class="admin-photo-card">
-                  <img :src="photo.url" :alt="photo.name">
+                <article v-for="photo in photos" :key="photo.id" class="admin-photo-card">
+                  <img :src="photo.image_url" :alt="photo.title || photo.name">
                   <div class="admin-photo-card__body">
-                    <p>{{ photo.name }}</p>
-                    <small>Datums nav pieejams</small>
-                    <button type="button" class="admin-text-btn admin-text-btn--danger" @click="deletePhoto(photo.path)">Dzēst</button>
+                    <p>{{ photo.title || photo.name }}</p>
+                    <small>{{ formatPhotoDate(photo.created_at) }}</small>
+                    <button type="button" class="admin-text-btn admin-text-btn--danger" @click="deletePhoto(photo.id)">Dzēst</button>
                   </div>
                 </article>
               </div>

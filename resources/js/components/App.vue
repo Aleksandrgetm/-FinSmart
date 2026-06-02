@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import SiteFooter from './SiteFooter.vue'
 import SiteHeader from './SiteHeader.vue'
 
@@ -21,6 +21,7 @@ const props = defineProps({
 })
 
 const newsPosts = ref([])
+const carouselImages = ref([])
 
 function formatBlogDate(value) {
   if (!value) return ''
@@ -51,6 +52,22 @@ async function loadBlogPosts() {
 
   if (response.ok) {
     newsPosts.value = await response.json()
+  }
+}
+
+async function loadCarouselImages() {
+  if (!props.routes.publicCarouselImages) return
+
+  try {
+    const response = await fetch(props.routes.publicCarouselImages, {
+      headers: { Accept: 'application/json' },
+    })
+
+    if (response.ok) {
+      carouselImages.value = await response.json()
+    }
+  } catch (error) {
+    console.error('Failed to load carousel images', error)
   }
 }
 
@@ -163,7 +180,7 @@ const posts = [
     text: 'Pazīmes, kas rāda, ka uzņēmums ir izaudzis no improvizācijas un vajadzīga strukturētāka pieeja.',
   },
 ]
-const newsSlides = [
+const defaultNewsSlides = [
   {
     image: '/images/aktualitates-main.jpg',
     alt: 'FinSmart aktualitātes ar ziediem un krūzēm',
@@ -177,6 +194,17 @@ const newsSlides = [
     alt: 'Roka ar pildspalvu un bloknotu',
   },
 ]
+const newsSlides = computed(() => {
+  if (carouselImages.value.length > 0) {
+    return carouselImages.value.map((slide) => ({
+      id: slide.id,
+      image: slide.image_url,
+      alt: slide.title?.trim() || 'FinSmart aktualitāšu karuseļa attēls',
+    }))
+  }
+
+  return defaultNewsSlides
+})
 const legacyNewsPosts = [
   {
     date: '05.12.2025',
@@ -194,7 +222,9 @@ const legacyNewsPosts = [
     text: 'Pazīmes, kas rāda, ka uzņēmums ir izaudzis no improvizācijas un vajadzīga strukturētāka pieeja.',
   },
 ]
-onMounted(loadBlogPosts)
+onMounted(async () => {
+  await Promise.all([loadBlogPosts(), loadCarouselImages()])
+})
 </script>
 
 <template>
@@ -374,11 +404,10 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
 
               <v-carousel-item
                 v-for="slide in newsSlides"
-                :key="slide.image"
+                :key="slide.id ?? slide.image"
               >
                 <div class="news-carousel__frame">
                   <img :src="slide.image" :alt="slide.alt" class="news-carousel__image">
-                  <div class="news-carousel__overlay" />
                 </div>
               </v-carousel-item>
             </v-carousel>
@@ -1592,13 +1621,6 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.news-carousel__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 39, 30, 0.08), rgba(10, 39, 30, 0.18));
-  pointer-events: none;
 }
 
 .news-carousel__nav {

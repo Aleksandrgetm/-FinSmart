@@ -85,7 +85,7 @@ class CarouselImageController extends Controller
             'id' => $image->id,
             'title' => $image->title,
             'image' => $image->image,
-            'image_url' => Storage::disk('public')->url($image->image),
+            'image_url' => '/storage/'.$image->image,
             'sort_order' => $image->sort_order,
             'is_active' => $image->is_active,
             'created_at' => $image->created_at?->toAtomString(),
