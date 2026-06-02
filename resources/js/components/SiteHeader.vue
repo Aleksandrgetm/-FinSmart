@@ -215,6 +215,7 @@ onBeforeUnmount(() => {
   width: 100%;
   min-height: 104px;
   padding: 18px 24px;
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -586,6 +587,13 @@ onBeforeUnmount(() => {
 }
 
 @media (min-width: 1024px) {
+  .menu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-self: auto;
+  }
+
   .mobile-only {
     display: none !important;
   }
