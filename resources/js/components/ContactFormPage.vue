@@ -162,7 +162,10 @@ async function submitForm() {
         <section class="contact-layout">
           <section class="contact-copy">
             <div class="contact-copy__eyebrow">SIA E&amp;I FINSMART</div>
-            <h1>Sazinieties ar mums</h1>
+            <h1>
+              <span>Sazinieties</span>
+              <span>ar mums</span>
+            </h1>
             <p class="contact-copy__lead">
               Pastāstiet mums par savu situāciju, un mēs palīdzēsim atrast piemērotāko risinājumu grāmatvedības jautājumos.
             </p>
@@ -425,13 +428,28 @@ async function submitForm() {
 }
 
 .contact-copy h1 {
-  max-width: 8ch;
-  margin: 0 0 24px;
-  font-size: clamp(42px, 6vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  display: grid;
+  gap: 0.1em;
+  width: min(100%, 12ch);
+  max-width: 12ch;
+  margin: 0 0 28px;
+  font-size: clamp(2.9rem, 5.8vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: manual;
+  overflow: visible;
+}
+
+.contact-copy h1 span {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
 
 .contact-copy__lead {
@@ -637,7 +655,10 @@ async function submitForm() {
   }
 
   .contact-copy h1 {
-    max-width: none;
+    width: min(100%, 11ch);
+    max-width: 11ch;
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    line-height: 0.98;
   }
 }
 
@@ -696,8 +717,11 @@ async function submitForm() {
   }
 
   .contact-copy h1 {
-    margin-bottom: 18px;
-    font-size: clamp(42px, 14vw, 54px);
+    width: min(100%, 10.5ch);
+    max-width: 10.5ch;
+    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 9vw, 3.7rem);
+    line-height: 1;
   }
 
   .contact-copy__lead {
@@ -739,8 +763,11 @@ async function submitForm() {
   }
 
   .contact-copy h1 {
-    font-size: clamp(2.1rem, 11vw, 2.9rem);
-    line-height: 1.02;
+    width: min(100%, 10ch);
+    max-width: 10ch;
+    font-size: clamp(2rem, 10vw, 2.85rem);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
   }
 
   .contact-copy__lead,
