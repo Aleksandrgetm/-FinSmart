@@ -172,7 +172,7 @@ async function submitForm() {
             </p>
 
             <div class="contact-details">
-              <div class="contact-details__group">
+              <div id="rekviziti" class="contact-details__group">
                 <div class="contact-details__label">Saziņa</div>
                 <a href="tel:+37126358426" class="contact-details__item">Evija – 26358426</a>
                 <a href="tel:+37129423614" class="contact-details__item">Ingūna – 29423614</a>

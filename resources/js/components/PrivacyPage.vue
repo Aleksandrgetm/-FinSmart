@@ -24,7 +24,7 @@ const props = defineProps({
       <main class="privacy-page">
         <section class="privacy-hero">
           <div class="privacy-hero__eyebrow">SIA E&amp;I FinSmart</div>
-          <h1>PRIV&#256;TUMA POLITIKA</h1>
+          <h1>Privātuma politika</h1>
         </section>
 
         <section class="privacy-layout">

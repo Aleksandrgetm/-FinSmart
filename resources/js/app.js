@@ -1,8 +1,10 @@
-import { createApp, h } from 'vue'
+import { Fragment, createApp, h } from 'vue'
 import App from './components/App.vue'
 import AdminPanel from './components/AdminPanel.vue'
 import BlogPostPage from './components/BlogPostPage.vue'
 import ContactFormPage from './components/ContactFormPage.vue'
+import CookieConsentBanner from './components/CookieConsentBanner.vue'
+import CookiePolicyPage from './components/CookiePolicyPage.vue'
 import PrivacyPage from './components/PrivacyPage.vue'
 
 import 'vuetify/styles'
@@ -32,13 +34,18 @@ const componentMap = {
     admin: AdminPanel,
     blog: BlogPostPage,
     contact: ContactFormPage,
+    cookies: CookiePolicyPage,
     privacy: PrivacyPage,
     site: App,
 }
 const component = componentMap[page] ?? App
+const publicCookiePages = new Set(['site', 'privacy', 'contact', 'blog', 'cookies'])
 
 createApp({
-    render: () => h(component, props),
+    render: () => h(Fragment, [
+        h(component, props),
+        publicCookiePages.has(page) ? h(CookieConsentBanner) : null,
+    ]),
 })
     .use(vuetify)
     .mount(root)

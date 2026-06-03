@@ -47,6 +47,7 @@ function sanitizeHtml(value = '') {
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
     .replace(/\son\w+="[^"]*"/gi, '')
     .replace(/\son\w+='[^']*'/gi, '')
+    .replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>')
 }
 
 async function loadPost() {

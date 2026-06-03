@@ -11,10 +11,12 @@ defineProps({
   <footer class="footer">
     <p>© 2025 SIA E&amp;I FinSmart</p>
     <p>Visas tiesības aizsargātas</p>
-    <p>
+    <p class="footer__links">
       <a :href="routes.privacy ?? '/privatuma-politika'">Privātuma politika</a>
-      |
-      <a :href="`${routes.privacy ?? '/privatuma-politika'}#cookies`">Sīkdatņu paziņojums</a>
+      <span>|</span>
+      <a :href="routes.cookies ?? '/cookies'">Sīkdatņu politika</a>
+      <span>|</span>
+      <a :href="routes.contact ?? '/sazinaties'">Kontakti</a>
     </p>
     <p class="footer__socials">
       <a href="https://www.facebook.com/finsmart.lv" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer__social-link">
@@ -56,6 +58,13 @@ defineProps({
   transition: color 180ms ease;
 }
 
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .footer__socials {
   display: flex;
   justify-content: center;
@@ -89,6 +98,10 @@ defineProps({
     padding: 22px 16px 34px;
     font-size: 0.82rem;
     line-height: 1.75;
+  }
+
+  .footer__links {
+    gap: 6px;
   }
 
   .footer__socials {
