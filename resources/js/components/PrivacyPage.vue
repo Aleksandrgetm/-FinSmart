@@ -125,7 +125,7 @@ const props = defineProps({
               <h2>5. Kontakti</h2>
               <p>SIA E&amp;I FinSmart</p>
               <p>E-pasts: <a href="mailto:info@finsmart.lv">info@finsmart.lv</a></p>
-              <p>T&#257;lru&#326;i: <a href="tel:26358426">26358426</a>, <a href="tel:29423614">29423614</a></p>
+              <p>T&#257;lrunis: <a href="tel:+37127458404">+371 27458404</a></p>
             </section>
           </article>
 

@@ -18,6 +18,10 @@ const props = defineProps({
   },
 })
 
+const csrfToken = document
+  .querySelector('meta[name="csrf-token"]')
+  ?.getAttribute('content') ?? ''
+
 
 const form = reactive({
   first_name: '',
@@ -177,8 +181,7 @@ async function submitForm() {
             <div class="contact-details">
               <div id="rekviziti" class="contact-details__group">
                 <div class="contact-details__label">Saziņa</div>
-                <a href="tel:+37126358426" class="contact-details__item">Evija – 26358426</a>
-                <a href="tel:+37129423614" class="contact-details__item">Ingūna – 29423614</a>
+                <a href="tel:+37127458404" class="contact-details__item">+371 27458404</a>
                 <a href="mailto:info@finsmart.lv" class="contact-details__item">info@finsmart.lv</a>
               </div>
 

@@ -46,8 +46,7 @@
                                     Ja jautājums ir steidzams, varat sazināties ar mums arī pa tālruni:
                                 </p>
                                 <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #163229;">
-                                    Evija – <a href="tel:+37126358426" style="color: #1f6e57; text-decoration: none; font-weight: 700;">26358426</a><br>
-                                    Ingūna – <a href="tel:+37129423614" style="color: #1f6e57; text-decoration: none; font-weight: 700;">29423614</a>
+                                    <a href="tel:+37127458404" style="color: #1f6e57; text-decoration: none; font-weight: 700;">+371 27458404</a>
                                 </p>
                             </div>
 
@@ -71,8 +70,7 @@
                             <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid #d6e6dd; font-size: 13px; line-height: 1.8; color: #5f766d;">
                                 SIA E&amp;I FinSmart<br>
                                 E-pasts: <a href="mailto:info@finsmart.lv" style="color: #1f6e57; text-decoration: none;">info@finsmart.lv</a><br>
-                                Evija – 26358426<br>
-                                Ingūna – 29423614
+                                Tālrunis: +371 27458404
                             </div>
                         </td>
                     </tr>

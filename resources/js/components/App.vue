@@ -239,7 +239,7 @@ onMounted(async () => {
           <div class="hero__inner">
             <div class="hero__content">
               <h1>
-                <span class="hero__line hero__line--mobile"> Grāmatvedība</span>
+                <span class="hero__line hero__line--mobile">  Grāmatvedība</span>
                 <span class="hero__line hero__line--mobile"> ar gudru skatījumu</span>
                 <span class="hero__line hero__line--mobile"> un līdzsvaru</span>
                 <span class="hero__line hero__line--mobile"> skaitļos</span>
@@ -455,8 +455,10 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
                     </svg>
                   </span>
                   <div class="contacts-detail__body">
-                    <span class="contacts-detail__label">Re&#291;istr&#257;cijas numurs</span>
-                    <p>Re&#291;. Nr. 40203668380</p>
+                    <span class="contacts-detail__label">Rekvizīti</span>
+                    <p>SIA E&amp;I FinSmart</p>
+                    <p>Reģ. Nr. 40203668380</p>
+                    <p>Juridiskā adrese: Robežu iela 5–21, Ulbroka, Stopiņu pag., Ropažu nov., LV-2130</p>
                   </div>
                 </div>
 
@@ -467,8 +469,8 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
                     </svg>
                   </span>
                   <div class="contacts-detail__body">
-                    <span class="contacts-detail__label">Adrese</span>
-                    <p>Robe&#382;u iela 5&ndash;21, Ulbroka, Stopi&#326;u pag., Ropa&#382;u nov., LV&ndash;2130</p>
+                    <span class="contacts-detail__label">Ofiss</span>
+                    <p>Lielā iela 5/7, Jelgava, LV-3001</p>
                   </div>
                 </div>
 
@@ -479,21 +481,9 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
                     </svg>
                   </span>
                   <div class="contacts-detail__body">
-                    <span class="contacts-detail__label">Telefoni</span>
-                    <p><a href="tel:+37126358426">Evija &ndash; 26358426</a></p>
-                    <p><a href="tel:+37129423614">Ing&#363;na &ndash; 29423614</a></p>
-                  </div>
-                </div>
-
-                <div class="contacts-detail">
-                  <span class="contacts-detail__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" role="presentation">
-                      <path d="M4 5.25A2.25 2.25 0 0 1 6.25 3h11.5A2.25 2.25 0 0 1 20 5.25v13.5A2.25 2.25 0 0 1 17.75 21H6.25A2.25 2.25 0 0 1 4 18.75V5.25Zm2.56-.75a.75.75 0 0 0-.48 1.33l5.44 4.56a.75.75 0 0 0 .96 0l5.44-4.56a.75.75 0 0 0-.48-1.33H6.56Zm11.94 3.3-5.06 4.24a2.25 2.25 0 0 1-2.88 0L5.5 7.8v10.95c0 .41.34.75.75.75h11.5c.41 0 .75-.34.75-.75V7.8Z" />
-                    </svg>
-                  </span>
-                  <div class="contacts-detail__body">
-                    <span class="contacts-detail__label">E-pasts</span>
-                    <p><a href="mailto:info@finsmart.lv">info@finsmart.lv</a></p>
+                    <span class="contacts-detail__label">Saziņa</span>
+                    <p>Telefons: <a href="tel:+37127458404">+371 27458404</a></p>
+                    <p>E-pasts: <a href="mailto:info@finsmart.lv">info@finsmart.lv</a></p>
                   </div>
                 </div>
 
@@ -520,7 +510,7 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
             <div class="contacts-map">
               <iframe
                 title="Google Map - SIA E&amp;I FinSmart"
-                src="https://maps.google.com/maps?q=Robe%C5%BEu%20iela%205%E2%80%9321%2C%20Ulbroka%2C%20Stopi%C5%86u%20pag.%2C%20Ropa%C5%BEu%20nov.%2C%20LV%E2%80%932130&z=15&output=embed"
+                src="https://maps.google.com/maps?q=Liel%C4%81%20iela%205%2F7%2C%20Jelgava%2C%20LV-3001&z=15&output=embed"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
               />
@@ -532,14 +522,18 @@ Mūsu uzdevums ir palīdzēt uzņēmumiem augt, pieņemt pamatotus lēmumus un j
               <div class="contacts-block">
                 <h3>SIA E&I FinSmart</h3>
                 <p>Reģ. Nr. 40203668380</p>
-                <p>Robežu iela 5–21, Ulbroka, Stopiņu pag., Ropažu nov., LV–2130</p>
+                <p>Juridiskā adrese: Robežu iela 5–21, Ulbroka, Stopiņu pag., Ropažu nov., LV-2130</p>
+              </div>
+
+              <div class="contacts-block">
+                <h4>Ofiss</h4>
+                <p>Lielā iela 5/7, Jelgava, LV-3001</p>
               </div>
 
               <div class="contacts-block">
                 <h4>Saziņa</h4>
-                <p>Evija – 26358426</p>
-                <p>Ingūna – 29423614</p>
-                <p><a href="mailto:info@finsmart.lv">info@finsmart.lv</a></p>
+                <p>Telefons: <a href="tel:+37127458404">+371 27458404</a></p>
+                <p>E-pasts: <a href="mailto:info@finsmart.lv">info@finsmart.lv</a></p>
               </div>
 
               <div class="contacts-block">
